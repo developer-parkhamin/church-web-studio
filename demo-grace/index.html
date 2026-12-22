@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>소망나눔교회 — 기독교대한감리회</title>
-  <meta name="description" content="기독교대한감리회 소망나눔교회 — 어르신·모바일 맞춤 예배안내, 주일설교, 교회·결혼·부고·선교소식, 새가족 안내, 온라인 헌금, 오시는 길" />
+  <meta name="description" content="기독교대한감리회 소망나눔교회 공식 홈페이지 — 예배안내, 주일설교, 교회소식, 결혼·부고, 선교소식, 새가족 안내, 온라인 헌금, 오시는 길" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -25,9 +25,9 @@
       --shadow: 0 12px 30px rgba(27, 59, 111, 0.08);
     }
 
-    html { font-size: 17.5px; scroll-behavior: smooth; }
-    html.font-lg { font-size: 20px; }
-    html.font-xl { font-size: 22.5px; }
+    html { font-size: 17px; scroll-behavior: smooth; overflow-x: clip; }
+    html.font-lg { font-size: 19px; }
+    html.font-xl { font-size: 21px; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,24 +35,38 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.72;
+      overflow-x: clip;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3 { font-family: "Noto Serif KR", Georgia, serif; line-height: 1.35; letter-spacing: -0.02em; }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
-    .wrap { width: min(1120px, 92%); margin: 0 auto; }
+    .wrap { width: min(1120px, 92%); margin: 0 auto; min-width: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
-    /* Top Accessibility & Admin Link Bar */
-    .a11y-bar { background: var(--primary); color: #fff; font-size: 0.78rem; padding: 8px 0; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 100;
+      background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Top Accessibility Bar */
+    .a11y-bar { background: var(--primary); color: #fff; font-size: 0.78rem; padding: 7px 0; }
     .a11y-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .a11y-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .a11y-left a { color: #dbeafe; text-decoration: underline; font-weight: 600; }
-    .font-controls { display: flex; align-items: center; gap: 5px; }
+    .font-controls { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .font-btn {
-      padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.4);
-      background: rgba(255,255,255,0.12); color: #fff; font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: inherit;
+      padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
     }
     .font-btn.active { background: #fff; color: var(--primary); border-color: #fff; }
+    .font-btn:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #2563eb; outline-offset: 2px;
+    }
 
     /* Header */
     header {
@@ -60,15 +74,17 @@
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
-    .nav-bar { display: flex; justify-content: space-between; align-items: center; min-height: 74px; gap: 14px; padding: 6px 0; }
-    .church-logo { display: flex; align-items: center; gap: 11px; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; min-height: 74px; gap: 12px; padding: 6px 0; }
+    .church-logo { display: flex; align-items: center; gap: 10px; min-width: 0; flex-shrink: 0; }
     .logo-slot { width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
-    .logo-slot img { width: 100%; height: 100%; object-fit: cover; }
-    .church-logo strong { display: block; font-family: "Noto Serif KR", serif; font-size: 1.12rem; line-height: 1.2; color: var(--primary); }
-    .church-logo small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
-    .nav-links { display: flex; gap: 20px; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; }
+    .church-logo strong { display: block; font-family: "Noto Serif KR", serif; font-size: 1.08rem; line-height: 1.2; color: var(--primary); white-space: nowrap; }
+    .church-logo small { display: block; font-size: 0.7rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    .nav-links { display: flex; gap: 18px; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); flex-wrap: nowrap; }
+    .nav-links a { white-space: nowrap; }
     .nav-links a:hover { color: var(--primary); }
-    .header-right { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .hamburger {
       display: none; width: 44px; height: 44px; border-radius: 10px;
@@ -79,36 +95,35 @@
     /* Mobile Drawer */
     .mobile-drawer {
       display: none; position: fixed; inset: 0; z-index: 70;
-      background: rgba(17, 24, 39, 0.5);
+      background: rgba(17, 24, 39, 0.52);
     }
     .mobile-drawer.open { display: flex; justify-content: flex-end; }
     .drawer-sheet {
-      width: min(310px, 84vw); height: 100%; background: #fff; padding: 24px 20px;
-      display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+      width: min(320px, 86vw); height: 100%; background: #fff; padding: 20px;
+      display: flex; flex-direction: column; gap: 4px; overflow-y: auto;
     }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
-    .drawer-sheet a {
-      padding: 13px 12px; border-radius: 10px; font-weight: 700; font-size: 1rem; color: var(--ink);
-    }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .drawer-sheet a { padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.96rem; color: var(--ink); }
     .drawer-sheet a:hover { background: var(--bg-soft); color: var(--primary); }
 
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      min-height: 48px; padding: 11px 20px; border-radius: 12px; font-size: 0.9rem; font-weight: 700;
-      font-family: inherit; border: 2px solid transparent; cursor: pointer; transition: 0.15s ease;
+      min-height: 46px; padding: 10px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      font-family: inherit; border: 2px solid transparent; cursor: pointer; transition: 0.15s ease; white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(27,59,111,0.2); }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(27,59,111,0.18); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-outline { background: #fff; border-color: var(--primary); color: var(--primary); }
-    .btn-outline:hover { background: var(--accent-soft); }
+    .btn-outline:hover:not(:disabled) { background: var(--accent-soft); }
     .btn-white { background: #fff; color: var(--primary); }
     .btn-sm { min-height: 40px; padding: 8px 14px; font-size: 0.82rem; }
 
     /* Hero */
     .hero {
-      padding: 76px 0 96px; color: #fff;
+      padding: 72px 0 92px; color: #fff;
       background:
         linear-gradient(110deg, rgba(16,40,78,0.88) 0%, rgba(27,59,111,0.72) 55%, rgba(43,108,176,0.52) 100%),
         url("https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
@@ -119,182 +134,187 @@
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35);
       font-size: 0.78rem; font-weight: 600; margin-bottom: 16px;
     }
-    .hero h1 { font-size: clamp(1.85rem, 3.8vw, 2.85rem); margin-bottom: 14px; white-space: pre-line; }
-    .hero p { font-size: 0.98rem; color: rgba(255,255,255,0.92); margin-bottom: 26px; }
+    .hero h1 { font-size: clamp(1.7rem, 3.6vw, 2.75rem); margin-bottom: 14px; white-space: pre-line; }
+    .hero p { font-size: 0.96rem; color: rgba(255,255,255,0.92); margin-bottom: 24px; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* Quick 4 Cards */
-    .quick-strip { margin-top: -48px; position: relative; z-index: 10; }
-    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .quick-strip { margin-top: -46px; position: relative; z-index: 10; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .quick-card {
-      background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 18px 16px;
-      box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px;
+      background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 14px;
+      box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; min-width: 0;
     }
     .quick-card:hover { border-color: var(--primary); }
-    .q-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
-    .quick-card strong { display: block; font-size: 0.96rem; color: var(--primary); }
-    .quick-card span { font-size: 0.78rem; color: var(--muted); }
+    .q-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
+    .quick-card strong { display: block; font-size: 0.94rem; color: var(--primary); }
+    .quick-card span { display: block; font-size: 0.76rem; color: var(--muted); }
 
-    section { padding: 72px 0; }
+    section { padding: 68px 0; }
     .bg-soft { background: var(--bg-soft); }
-    .sec-head { margin-bottom: 32px; }
+    .sec-head { margin-bottom: 30px; }
     .sec-kicker { font-size: 0.8rem; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
-    .sec-head h2 { font-size: clamp(1.5rem, 2.6vw, 2.05rem); margin-bottom: 6px; }
-    .sec-head p { color: var(--ink-soft); font-size: 0.94rem; }
+    .sec-head h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); margin-bottom: 6px; }
+    .sec-head p { color: var(--ink-soft); font-size: 0.92rem; }
 
     /* Pastor */
     .pastor-grid {
-      display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 36px; align-items: center;
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 30px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr); gap: 32px; align-items: center;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
     }
     .pastor-photo-wrap { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--bg-soft); }
     .pastor-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .pastor-caption {
       position: absolute; left: 12px; right: 12px; bottom: 12px;
-      background: rgba(27,59,111,0.92); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 0.8rem;
+      background: rgba(27,59,111,0.92); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 0.78rem;
     }
-    .pastor-caption strong { display: block; font-size: 0.94rem; }
-    .pastor-quote { font-family: "Noto Serif KR", serif; font-size: 1.24rem; color: var(--primary); margin-bottom: 16px; line-height: 1.5; }
+    .pastor-caption strong { display: block; font-size: 0.92rem; }
+    .pastor-quote { font-family: "Noto Serif KR", serif; font-size: 1.2rem; color: var(--primary); margin-bottom: 14px; line-height: 1.5; }
     .pastor-body { color: var(--ink-soft); font-size: 0.94rem; white-space: pre-line; margin-bottom: 18px; }
-    .pastor-sign { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; color: var(--ink); font-size: 0.92rem; }
+    .pastor-sign { padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; color: var(--ink); font-size: 0.9rem; }
 
-    /* 4 Independent Board Parts (교회소식 / 결혼 / 부고 / 선교소식) */
-    .boards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    /* 4 Independent Boards */
+    .boards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .board-box {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 22px;
-      box-shadow: var(--shadow); display: flex; flex-direction: column;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 20px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0;
     }
     .board-box-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 2px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 2px solid var(--line); flex-wrap: wrap;
     }
     .board-box-title { display: flex; align-items: center; gap: 8px; }
-    .board-box-title h3 { font-size: 1.12rem; color: var(--primary); }
+    .board-box-title h3 { font-size: 1.08rem; color: var(--primary); }
     .board-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
     .dot-church { background: #1b3b6f; }
     .dot-wedding { background: #d97706; }
     .dot-obituary { background: #475569; }
     .dot-mission { background: #15803d; }
-    .board-more { font-size: 0.82rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .board-more { font-size: 0.8rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
     .board-more:hover { text-decoration: underline; }
-    .board-mini-list { list-style: none; display: grid; gap: 8px; }
+    .board-mini-list { list-style: none; display: grid; gap: 8px; min-width: 0; }
     .board-mini-list a {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      padding: 9px 10px; border-radius: 10px; background: var(--bg-soft); font-size: 0.88rem;
-      transition: background 0.14s;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--bg-soft); font-size: 0.86rem; min-width: 0;
     }
     .board-mini-list a:hover { background: var(--accent-soft); }
-    .board-mini-title { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .board-mini-date { font-size: 0.76rem; color: var(--muted); flex-shrink: 0; }
+    .board-mini-title { font-weight: 600; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .board-mini-date { font-size: 0.74rem; color: var(--muted); flex-shrink: 0; }
 
     /* Sermon */
     .sermon-grid {
-      display: grid; grid-template-columns: 1.32fr 0.68fr; gap: 20px;
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 20px;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
     }
     .yt-box { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0f172a; }
     .yt-box iframe { width: 100%; height: 100%; border: 0; }
     .yt-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 0.84rem; color: var(--muted); }
-    .sermon-list { display: flex; flex-direction: column; gap: 10px; }
+    .sermon-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .sermon-btn {
       display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px;
-      border-radius: 12px; border: 2px solid var(--line); background: var(--bg-soft); cursor: pointer; font-family: inherit;
+      border-radius: 12px; border: 2px solid var(--line); background: var(--bg-soft); cursor: pointer; font-family: inherit; min-width: 0;
     }
-    .sermon-btn img { width: 78px; height: 50px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .sermon-btn img { width: 74px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
     .sermon-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .sermon-btn strong { display: block; font-size: 0.88rem; line-height: 1.3; margin-bottom: 2px; }
+    .sermon-btn strong { display: block; font-size: 0.86rem; line-height: 1.3; margin-bottom: 2px; }
     .sermon-btn span { font-size: 0.74rem; opacity: 0.85; }
 
     /* Gallery + Lightbox */
-    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .photo-card {
       background: #fff; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line);
-      box-shadow: var(--shadow); cursor: pointer; text-align: left; font-family: inherit;
+      box-shadow: var(--shadow); cursor: pointer; text-align: left; font-family: inherit; min-width: 0;
     }
-    .photo-card .thumb { aspect-ratio: 4 / 3; overflow: hidden; }
+    .photo-card .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
     .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
     .photo-card:hover img { transform: scale(1.04); }
     .photo-card .meta { padding: 14px; }
-    .photo-card strong { display: block; font-size: 0.94rem; color: var(--primary); margin-bottom: 3px; }
-    .photo-card span { font-size: 0.78rem; color: var(--muted); }
+    .photo-card strong { display: block; font-size: 0.92rem; color: var(--primary); margin-bottom: 3px; }
+    .photo-card span { font-size: 0.76rem; color: var(--muted); }
 
     .lightbox {
       display: none; position: fixed; inset: 0; z-index: 80;
-      background: rgba(15, 23, 42, 0.84); padding: 20px; align-items: center; justify-content: center;
+      background: rgba(15, 23, 42, 0.85); padding: 18px; align-items: center; justify-content: center;
     }
     .lightbox.open { display: flex; }
-    .lightbox-box { max-width: 780px; width: 100%; background: #fff; border-radius: 16px; overflow: hidden; }
-    .lightbox-box img { width: 100%; max-height: 70vh; object-fit: cover; }
-    .lightbox-cap { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .lightbox-box { max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; background: #fff; border-radius: 16px; }
+    .lightbox-box img { width: 100%; max-height: 66vh; object-fit: contain; background: #0f172a; }
+    .lightbox-cap { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* Newcomer Section */
-    .newcomer-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 24px; align-items: start; }
+    /* Newcomer & Online Offering */
+    .newcomer-grid, .offering-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
     .steps-stack { display: grid; gap: 12px; }
     .step-item {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px;
       display: flex; gap: 14px; align-items: flex-start;
     }
     .step-num {
       width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff;
-      font-weight: 800; font-size: 0.88rem; display: grid; place-items: center; flex-shrink: 0;
+      font-weight: 800; font-size: 0.86rem; display: grid; place-items: center; flex-shrink: 0;
     }
-    .step-item strong { display: block; font-size: 0.96rem; color: var(--primary); margin-bottom: 3px; }
-    .step-item p { font-size: 0.86rem; color: var(--ink-soft); }
+    .step-item strong { display: block; font-size: 0.94rem; color: var(--primary); margin-bottom: 3px; }
+    .step-item p { font-size: 0.84rem; color: var(--ink-soft); }
 
-    /* Online Offering (Public Only — Sensitive Finance Separated) */
-    .offering-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
-    .panel { background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
-    .panel h3 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
+    .panel { background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); min-width: 0; }
+    .panel h3 { font-size: 1.12rem; color: var(--primary); margin-bottom: 6px; }
     .panel-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
 
-    .cat-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .cat-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
     .cat-btn {
-      min-height: 44px; padding: 7px; border-radius: 10px; border: 2px solid var(--line);
-      background: var(--bg-soft); color: var(--ink); font-size: 0.86rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      min-height: 44px; padding: 7px 6px; border-radius: 10px; border: 2px solid var(--line);
+      background: var(--bg-soft); color: var(--ink); font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .account-box { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .account-box { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
     .bank-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .bank-badge {
       min-width: 42px; height: 38px; padding: 0 8px; border-radius: 10px;
-      display: grid; place-items: center; font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.78rem; flex-shrink: 0;
     }
-    .acct-bank { font-size: 0.92rem; font-weight: 700; color: var(--primary); }
-    .acct-holder { font-size: 0.82rem; color: var(--ink-soft); font-weight: 600; }
+    .acct-bank { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+    .acct-holder { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
     .acct-num {
       display: block; font-family: ui-monospace, Consolas, monospace;
-      font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-bottom: 10px; word-break: break-all;
+      font-size: 1.28rem; font-weight: 800; color: var(--ink); margin-bottom: 10px; letter-spacing: 0.01em;
     }
-    .acct-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .acct-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .depositor-box { border-top: 1.5px solid var(--line); padding-top: 16px; }
-    .two-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .two-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
     .dep-preview {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 0.88rem;
+      background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 0.86rem;
     }
-    .dep-preview strong { color: var(--primary); font-size: 1rem; }
+    .dep-preview strong { color: var(--primary); font-size: 0.98rem; }
 
-    .field { margin-bottom: 12px; }
-    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
-    input[type="text"], input[type="tel"], textarea {
-      width: 100%; min-height: 46px; padding: 10px 13px; border: 1.5px solid #c5d1e2;
-      border-radius: 10px; font-family: inherit; font-size: 0.92rem; color: var(--ink); background: #fff;
+    .selected-summary {
+      padding: 10px 14px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--primary); font-weight: 600; margin-bottom: 14px;
     }
+
+    .field { margin-bottom: 12px; min-width: 0; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%; min-height: 44px; padding: 9px 12px; border: 1.5px solid #c5d1e2;
+      border-radius: 10px; font-family: inherit; font-size: 0.9rem; color: var(--ink); background: #fff;
+    }
+    .field-hint { font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
     .amount-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .amt-chip {
       padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--line);
-      background: var(--bg-soft); color: var(--primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      background: var(--bg-soft); color: var(--primary); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit;
     }
 
+    /* Keyboard-Focusable Custom Toggle */
     .toggle-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 13px 15px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg-soft);
       margin: 12px 0 14px; cursor: pointer; user-select: none;
     }
     .toggle-card.on { border-color: var(--primary); background: var(--accent-soft); }
-    .toggle-card input { display: none; }
+    .toggle-card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .toggle-card:has(input:focus-visible) { outline: 3px solid #2563eb; outline-offset: 2px; }
     .switch-track {
       position: relative; width: 48px; height: 26px; border-radius: 999px; background: #cbd5e1; transition: 0.2s; flex-shrink: 0;
     }
@@ -306,117 +326,144 @@
     .toggle-card.on .switch-track::after { transform: translateX(22px); }
 
     .privacy-note {
-      padding: 12px 14px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--line);
-      font-size: 0.8rem; color: var(--muted); margin-bottom: 14px;
+      padding: 11px 13px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--line);
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 14px;
     }
+    .receipt-extra { display: none; padding: 14px; border-radius: 12px; background: var(--accent-soft); margin-bottom: 14px; }
+    .receipt-extra.show { display: block; }
 
     /* Worship Table */
     .table-card { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.92rem; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
     th { background: var(--accent-soft); color: var(--primary); font-weight: 700; }
     tr:last-child td { border-bottom: 0; }
 
-    /* Location + Interactive Map Embed + Objective Map Launch UI */
-    .location-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: stretch; }
-    .map-frame-card {
+    /* Naver Map Primary Location UI (Zero Google Maps) */
+    .location-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 22px; align-items: stretch; }
+    .naver-map-card {
       background: #fff; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
-      display: flex; flex-direction: column;
+      display: flex; flex-direction: column; min-width: 0;
     }
-    .map-embed { width: 100%; min-height: 340px; flex: 1; border: 0; }
+    .naver-map-canvas {
+      position: relative; flex: 1; min-height: 310px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(3, 199, 90, 0.14) 0%, rgba(27, 59, 111, 0.05) 45%, #eef4fa 100%),
+        repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(27, 59, 111, 0.05) 35px),
+        repeating-linear-gradient(90deg, transparent, transparent 34px, rgba(27, 59, 111, 0.05) 35px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px 20px; text-align: center; gap: 12px;
+    }
+    .map-pin-badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+      background: #03c75a; color: #fff; font-weight: 800; font-size: 0.95rem;
+      box-shadow: 0 10px 24px rgba(3, 199, 90, 0.3);
+    }
+    .map-addr-pill {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 16px;
+      font-size: 0.88rem; font-weight: 600; color: var(--ink); box-shadow: var(--shadow); max-width: 92%;
+    }
     .map-launch-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px; background: var(--bg-soft); border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px;
+      background: var(--bg-soft); border-top: 1px solid var(--line);
     }
     .map-link-btn {
-      display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px;
+      display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
       padding: 8px 10px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line);
-      font-size: 0.84rem; font-weight: 700; color: var(--ink);
+      font-size: 0.82rem; font-weight: 700; color: var(--ink); text-align: center;
     }
-    .map-link-btn:hover { border-color: var(--primary); background: var(--accent-soft); }
-    .map-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .dot-naver { background: #03c75a; }
-    .dot-kakao { background: #fee500; border: 1px solid #d4be00; }
-    .dot-google { background: #4285f4; }
+    .map-link-btn.naver-primary { background: #03c75a; border-color: #03c75a; color: #fff; }
+    .map-link-btn:hover { opacity: 0.92; }
 
     .info-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 26px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 14px;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px; min-width: 0;
     }
-    .info-item strong { display: block; font-size: 0.84rem; color: var(--accent); margin-bottom: 2px; }
-    .info-item p { font-size: 0.92rem; color: var(--ink-soft); }
+    .info-item strong { display: block; font-size: 0.82rem; color: var(--accent); margin-bottom: 2px; }
+    .info-item p { font-size: 0.9rem; color: var(--ink-soft); }
 
     /* Mobile Bottom Fixed Bar */
     .mobile-bottom-bar {
       display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: #fff; border-top: 1.5px solid var(--line);
-      grid-template-columns: repeat(5, 1fr); padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
     }
     .mobile-bottom-bar a {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      padding: 6px 2px; font-size: 0.7rem; font-weight: 700; color: var(--ink-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 5px 2px; font-size: 0.68rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap;
     }
-    .mobile-bottom-bar a:active, .mobile-bottom-bar a:hover { color: var(--primary); }
 
     .toast {
-      position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%);
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%);
       background: var(--primary); color: #fff; padding: 11px 20px; border-radius: 10px;
-      font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90;
+      font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 90;
+      max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; }
 
-    footer { background: var(--primary); color: rgba(255,255,255,0.88); padding: 36px 0; font-size: 0.84rem; }
+    footer { background: var(--primary); color: rgba(255,255,255,0.88); padding: 34px 0; font-size: 0.84rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-admin { font-size: 0.76rem; color: rgba(255,255,255,0.65); text-decoration: underline; }
 
-    @media (max-width: 960px) {
+    /* Responsive Breakpoints (Fixes 961px~1120px & 320px~640px Overflow!) */
+    @media (max-width: 1140px) {
       .nav-links, .desktop-call-btn { display: none; }
       .hamburger { display: inline-flex; }
-      .quick-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 920px) {
+      .quick-grid, .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pastor-grid, .boards-grid, .sermon-grid, .newcomer-grid, .offering-grid, .location-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      body { padding-bottom: 66px; }
+      body { padding-bottom: 72px; }
       .mobile-bottom-bar { display: grid; }
-      .quick-grid, .gallery-grid, .two-inputs { grid-template-columns: 1fr; }
-      .cat-tabs { grid-template-columns: repeat(2, 1fr); }
-      .map-launch-bar { grid-template-columns: 1fr; }
-      section { padding: 54px 0; }
-      .panel, .pastor-grid, .info-card { padding: 20px; }
+      .quick-grid, .gallery-grid, .two-inputs, .map-launch-bar { grid-template-columns: 1fr; }
+      .cat-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .board-mini-list a { flex-direction: column; gap: 2px; }
+      .board-mini-title { white-space: normal; }
+      section { padding: 50px 0; }
+      .panel, .pastor-grid, .info-card, .board-box { padding: 18px; }
+      table th, table td { padding: 11px 10px; font-size: 0.84rem; }
+    }
+    @media print {
+      .a11y-bar, header, .mobile-bottom-bar, .hero-btns, .map-launch-bar { display: none !important; }
+      body { padding-bottom: 0; }
     }
   </style>
 </head>
 <body>
-  <!-- Top Accessibility & Admin Bar -->
+  <a href="#mainContent" class="skip-link">본문 바로가기</a>
+
+  <!-- Top Accessibility Bar (Clean Production Copy Only) -->
   <div class="a11y-bar">
     <div class="wrap a11y-inner">
       <div class="a11y-left">
-        <span>전화: <a id="topPhoneLink" href="tel:02-123-4567">02-123-4567</a></span>
-        <span>|</span>
-        <a href="admin.html">관리 시트 열기</a>
-        <span>|</span>
-        <a href="../index.html">제작 안내</a>
+        <span>대표전화 <a id="topPhoneLink" href="tel:02-123-4567">02-123-4567</a></span>
       </div>
-      <div class="font-controls" aria-label="글자 크기 조절">
-        <span>글자</span>
-        <button type="button" class="font-btn active" onclick="setFontSize('base', this)">보통</button>
-        <button type="button" class="font-btn" onclick="setFontSize('lg', this)">크게</button>
-        <button type="button" class="font-btn" onclick="setFontSize('xl', this)">매우크게</button>
+      <div class="font-controls" role="group" aria-label="글자 크기 조절">
+        <span>글자 크기</span>
+        <button type="button" class="font-btn active" data-size="base" aria-pressed="true" onclick="setFontSize('base')">보통</button>
+        <button type="button" class="font-btn" data-size="lg" aria-pressed="false" onclick="setFontSize('lg')">크게</button>
+        <button type="button" class="font-btn" data-size="xl" aria-pressed="false" onclick="setFontSize('xl')">매우크게</button>
       </div>
     </div>
   </div>
 
   <header>
     <div class="wrap nav-bar">
-      <a href="#" class="church-logo">
+      <a href="#mainContent" class="church-logo">
         <div class="logo-slot" id="logoSlot"></div>
         <div>
           <strong id="hdrChurchName">소망나눔교회</strong>
           <small id="hdrDenom">기독교대한감리회</small>
         </div>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="주 메뉴">
         <a href="#pastor">담임목사</a>
-        <a href="#news">교회·교우·선교소식</a>
+        <a href="#news">소통·소식</a>
         <a href="#sermon">주일설교</a>
+        <a href="#gallery">갤러리</a>
         <a href="#newcomer">새가족</a>
         <a href="#offering">온라인헌금</a>
         <a href="#worship">예배안내</a>
@@ -424,7 +471,7 @@
       </nav>
       <div class="header-right">
         <a id="hdrPhoneBtn" href="tel:02-123-4567" class="btn btn-primary btn-sm desktop-call-btn">전화걸기</a>
-        <button type="button" class="hamburger" aria-label="메뉴 열기" onclick="toggleDrawer(true)">
+        <button type="button" id="menuOpenBtn" class="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileDrawer" onclick="toggleDrawer(true)">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
@@ -432,25 +479,27 @@
   </header>
 
   <!-- Mobile Slide Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target===this) toggleDrawer(false)">
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerChurchName" onclick="if(event.target===this) toggleDrawer(false)">
     <div class="drawer-sheet">
       <div class="drawer-head">
         <strong id="drawerChurchName" style="color:var(--primary);">소망나눔교회</strong>
-        <button type="button" class="btn btn-outline btn-sm" onclick="toggleDrawer(false)">닫기</button>
+        <button type="button" id="drawerCloseBtn" class="btn btn-outline btn-sm" onclick="toggleDrawer(false)">닫기</button>
       </div>
       <a href="#pastor" onclick="toggleDrawer(false)">담임목사 인사말</a>
-      <a href="#news" onclick="toggleDrawer(false)">교회·결혼·부고·선교 소식</a>
+      <a href="board.html?type=%EA%B5%90%ED%9A%8C%EC%86%8C%EC%8B%9D">교회소식 게시판</a>
+      <a href="board.html?type=%EA%B2%B0%ED%98%BC">결혼 소식 게시판</a>
+      <a href="board.html?type=%EB%B6%80%EA%B3%A0">부고 안내 게시판</a>
+      <a href="board.html?type=%EC%84%A0%EA%B5%90%EC%86%8C%EC%8B%9D">선교 소식 게시판</a>
       <a href="#sermon" onclick="toggleDrawer(false)">주일 설교 영상</a>
       <a href="#gallery" onclick="toggleDrawer(false)">교회 갤러리</a>
       <a href="#newcomer" onclick="toggleDrawer(false)">새가족 안내 및 등록</a>
       <a href="#offering" onclick="toggleDrawer(false)">온라인 헌금 안내</a>
       <a href="#worship" onclick="toggleDrawer(false)">예배 시간표</a>
       <a href="#location" onclick="toggleDrawer(false)">오시는 길 · 주차</a>
-      <a href="admin.html" style="color:var(--accent); border-top:1px solid var(--line); margin-top:8px; padding-top:14px;">공개 정보 관리 시트 →</a>
     </div>
   </div>
 
-  <main>
+  <main id="mainContent">
     <!-- Hero -->
     <section class="hero">
       <div class="wrap hero-inner">
@@ -474,15 +523,15 @@
         </a>
         <a href="#news" class="quick-card">
           <div class="q-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg></div>
-          <div><strong>교회·교우 소식</strong><span>공지 · 결혼 · 부고 · 선교</span></div>
+          <div><strong>소통 게시판</strong><span>교회 · 결혼 · 부고 · 선교</span></div>
         </a>
         <a href="#offering" class="quick-card">
           <div class="q-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
-          <div><strong>온라인 헌금</strong><span>은행별 계좌 원클릭 복사</span></div>
+          <div><strong>온라인 헌금</strong><span>계좌 안내 · 영수증 신청</span></div>
         </a>
         <a href="#location" class="quick-card">
           <div class="q-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
-          <div><strong>오시는 길</strong><span>실시간 지도 · 무료주차</span></div>
+          <div><strong>오시는 길</strong><span>네이버 지도 · 주차 안내</span></div>
         </a>
       </div>
     </div>
@@ -496,7 +545,7 @@
         </div>
         <div class="pastor-grid">
           <div class="pastor-photo-wrap">
-            <img id="pastorPhoto" src="" alt="담임목사" />
+            <img id="pastorPhoto" src="" alt="담임목사 인물 사진" loading="lazy" />
             <div class="pastor-caption">
               <strong id="pastorName">이요한 담임목사</strong>
               <span id="pastorBio"></span>
@@ -511,42 +560,34 @@
       </div>
     </section>
 
-    <!-- 4 Independent Boards: 교회소식 / 결혼 / 부고 / 선교소식 -->
+    <!-- 4 Independent Boards -->
     <section id="news" class="bg-soft">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-kicker">소통과 나눔 게시판</p>
+          <p class="sec-kicker">소통과 나눔</p>
           <h2>교회소식 · 결혼 · 부고 · 선교소식</h2>
-          <p>각 파트를 누르시면 전용 게시판으로 이동하여 전체 목록과 상세 내용을 보실 수 있습니다.</p>
+          <p>각 게시판을 선택하시면 전체 목록과 상세 안내를 확인하실 수 있습니다.</p>
         </div>
-
         <div class="boards-grid" id="boardsGrid"></div>
       </div>
     </section>
 
-    <!-- Sermon Player (Verified Embeddable Videos) -->
+    <!-- Sermon Player -->
     <section id="sermon">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-kicker">주일 설교 말씀</p>
-          <h2>유튜브 설교 바로 보기</h2>
-          <p>목록에서 설교를 선택하시면 바로 재생됩니다. (관리 시트에서 유튜브 주소만 넣으면 자동 반영)</p>
+          <p class="sec-kicker">말씀과 예배</p>
+          <h2>주일 및 수요 설교 영상</h2>
+          <p>목록에서 원하시는 설교를 선택하시면 바로 시청하실 수 있습니다.</p>
         </div>
-
         <div class="sermon-grid">
           <div>
-            <div class="yt-box">
-              <iframe
-                id="sermonFrame"
-                src=""
-                title="주일 설교 영상"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
+            <div class="yt-box" id="ytBox">
+              <iframe id="sermonFrame" src="" title="설교 영상 플레이어" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
             <div class="yt-bar">
-              <span id="currentSermonLabel">설교 영상</span>
-              <a id="openYoutubeLink" href="https://www.youtube.com" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">유튜브 앱에서 크게 보기 ↗</a>
+              <span id="currentSermonLabel" aria-live="polite">설교 영상</span>
+              <a id="openYoutubeLink" href="https://www.youtube.com" target="_blank" rel="noopener" style="color:var(--accent); font-weight:700;">유튜브에서 보기 (새 창) ↗</a>
             </div>
           </div>
           <div class="sermon-list" id="sermonList"></div>
@@ -554,13 +595,13 @@
       </div>
     </section>
 
-    <!-- Gallery with Lightbox -->
+    <!-- Gallery -->
     <section id="gallery" class="bg-soft">
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-kicker">교회 앨범</p>
           <h2>소망나눔 갤러리</h2>
-          <p>사진을 누르시면 크게 보실 수 있습니다.</p>
+          <p>사진을 선택하시면 크게 보실 수 있습니다.</p>
         </div>
         <div class="gallery-grid" id="galleryGrid"></div>
       </div>
@@ -590,38 +631,62 @@
           </div>
 
           <div class="panel">
-            <h3>새가족 온라인 방문 예약</h3>
-            <p class="panel-sub">미리 남겨주시면 새가족부가 편안히 안내해 드립니다.</p>
+            <h3>새가족 방문 예약</h3>
+            <p class="panel-sub">방문 전 남겨주시면 새가족부 담당자가 예배 안내와 주차를 도와드립니다.</p>
             <form id="newcomerForm">
               <div class="two-inputs">
-                <div class="field"><label for="ncName">성함 *</label><input id="ncName" type="text" placeholder="예: 김은혜" required /></div>
-                <div class="field"><label for="ncPhone">연락처 *</label><input id="ncPhone" type="tel" placeholder="010-0000-0000" required /></div>
+                <div class="field">
+                  <label for="ncName">성함 *</label>
+                  <input id="ncName" name="name" type="text" autocomplete="name" placeholder="예: 김은혜" required />
+                </div>
+                <div class="field">
+                  <label for="ncPhone">연락처 *</label>
+                  <input id="ncPhone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required />
+                </div>
               </div>
-              <div class="field"><label for="ncNote">방문 예정일 / 기도제목 (선택)</label><textarea id="ncNote" rows="2" placeholder="예: 이번 주일 2부 예배 참석 예정입니다."></textarea></div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">새가족 방문 신청하기</button>
+              <div class="two-inputs">
+                <div class="field">
+                  <label for="ncDate">방문 예정일</label>
+                  <input id="ncDate" name="visitDate" type="date" />
+                </div>
+                <div class="field">
+                  <label for="ncWorship">참석 희망 예배</label>
+                  <select id="ncWorship" name="worshipType">
+                    <option value="주일 1부 예배 (09:00)">주일 1부 예배 (09:00)</option>
+                    <option value="주일 2부 예배 (11:00)" selected>주일 2부 예배 (11:00)</option>
+                    <option value="청년부 예배 (13:30)">청년부 예배 (13:30)</option>
+                    <option value="수요 말씀예배 (19:30)">수요 말씀예배 (19:30)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ncNote">함께 나눌 기도제목 또는 문의사항 (선택)</label>
+                <textarea id="ncNote" name="note" rows="2" placeholder="새가족부 담당 교역자만 열람합니다."></textarea>
+              </div>
+              <button type="submit" id="ncSubmitBtn" class="btn btn-primary" style="width:100%;">새가족 방문 신청하기</button>
             </form>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Online Offering (No Public Admin Exposure — Privacy Separated) -->
+    <!-- Online Offering -->
     <section id="offering" class="bg-soft">
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-kicker">온라인 헌금 안내</p>
-          <h2>계좌 복사 및 온라인 헌금</h2>
+          <h2>계좌 안내 및 온라인 헌금</h2>
           <p>헌금 항목을 선택해 계좌번호와 입금자명을 복사하신 뒤, 사용하시는 은행 앱으로 송금해 주세요.</p>
         </div>
 
         <div class="offering-grid">
           <div class="panel">
             <h3>1. 헌금 항목 선택 및 계좌 복사</h3>
-            <p class="panel-sub">은행과 계좌번호는 관리 시트에서 언제든 변경할 수 있습니다.</p>
+            <p class="panel-sub">십일조·주일·감사헌금은 일반재정 공용 계좌를 사용합니다.</p>
 
-            <div class="cat-tabs" id="accountTabs"></div>
+            <div class="cat-tabs" id="accountTabs" role="group" aria-label="헌금 항목 선택"></div>
 
-            <div class="account-box">
+            <div class="account-box" aria-live="polite">
               <div class="bank-head">
                 <div class="bank-badge" id="bankBadge">KB</div>
                 <div>
@@ -631,66 +696,87 @@
               </div>
               <span class="acct-num" id="acctNum"></span>
               <div class="acct-row">
-                <span style="font-size:0.78rem; color:var(--muted);">버튼을 누르면 계좌번호가 복사됩니다</span>
+                <span style="font-size:0.78rem; color:var(--muted);">복사 후 은행 앱에 붙여넣으세요</span>
                 <button type="button" class="btn btn-primary btn-sm" id="copyAcctBtn">계좌번호 복사</button>
               </div>
             </div>
 
             <div class="depositor-box">
-              <h4 style="font-size:0.92rem; margin-bottom:8px;">입금자명 자동 만들기 (재정 확인용)</h4>
+              <h4 style="font-size:0.92rem; margin-bottom:8px;">입금자명 확인 (재정 구분용)</h4>
               <div class="two-inputs">
-                <input id="depName" type="text" placeholder="성함 (예: 김은혜)" />
-                <input id="depSuffix" type="text" placeholder="직분/생년 (예: 권사)" />
+                <div class="field" style="margin-bottom:0;">
+                  <label for="depName">성함</label>
+                  <input id="depName" type="text" placeholder="성함을 입력하세요" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="depSuffix">직분 또는 생년 (선택)</label>
+                  <input id="depSuffix" type="text" placeholder="예: 권사 또는 58" maxlength="6" />
+                </div>
               </div>
-              <div class="dep-preview">
-                <span>권장 입금자명: <strong id="depResult">김은혜 십일조</strong></span>
+              <p class="field-hint">동명이인 구분을 위해 성함 뒤에 직분이나 출생연도 뒷 2자리를 함께 적으실 수 있습니다.</p>
+              <div class="dep-preview" style="margin-top:10px;">
+                <span>권장 입금자명: <strong id="depResult">성함을 입력해 주세요</strong></span>
                 <button type="button" class="btn btn-outline btn-sm" id="copyDepBtn">입금자명 복사</button>
               </div>
             </div>
           </div>
 
           <div class="panel">
-            <h3>2. 기도제목 · 기부금영수증 신청</h3>
-            <p class="panel-sub">송금 후 기도제목이나 연말정산 영수증이 필요하신 분만 작성해 주세요.</p>
+            <h3>2. 헌금 기도제목 · 기부금영수증 신청</h3>
+            <p class="panel-sub">송금 후 기도제목이나 연말정산 영수증이 필요하신 경우 작성해 주세요.</p>
+            <div class="selected-summary" id="selectedOfferingSummary">선택 항목: 십일조 · KB국민은행</div>
             <div class="privacy-note">
-              <strong>개인정보 보호 안내:</strong> 헌금 내역과 기부금영수증 정보는 공개 홈페이지에 저장되지 않으며, 교회 재정팀 전용 비공개 보안 채널(별도 구글 폼/재정 시스템)로만 안전하게 전달됩니다.
+              <strong>개인정보 보호 안내:</strong> 작성하신 정보는 공개 홈페이지에 저장되지 않으며, 암호화된 경로를 통해 교회 재정 담당자 전용 비공개 시트로만 안전하게 전달됩니다.
             </div>
             <form id="offeringForm">
               <div class="two-inputs">
-                <div class="field"><label for="ofName">성함 *</label><input id="ofName" type="text" placeholder="예: 김은혜" required /></div>
-                <div class="field"><label for="ofPhone">휴대폰 번호 *</label><input id="ofPhone" type="tel" placeholder="010-0000-0000" required /></div>
+                <div class="field">
+                  <label for="ofName">성함 *</label>
+                  <input id="ofName" name="name" type="text" autocomplete="name" placeholder="예: 김은혜" required />
+                </div>
+                <div class="field">
+                  <label for="ofPhone">휴대폰 번호 *</label>
+                  <input id="ofPhone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required />
+                </div>
               </div>
               <div class="field">
-                <label for="ofAmount">헌금 금액 (원 · 자동 콤마 표시)</label>
-                <input id="ofAmount" type="text" inputmode="numeric" placeholder="예: 100,000" />
-                <div class="amount-presets">
+                <label for="ofAmount">헌금 금액 (원)</label>
+                <input id="ofAmount" name="amount" type="text" inputmode="numeric" placeholder="예: 100,000" />
+                <div class="amount-presets" aria-label="금액 빠른 추가 (누적)">
                   <button type="button" class="amt-chip" onclick="addAmount(10000)">+1만</button>
                   <button type="button" class="amt-chip" onclick="addAmount(50000)">+5만</button>
                   <button type="button" class="amt-chip" onclick="addAmount(100000)">+10만</button>
                   <button type="button" class="amt-chip" onclick="addAmount(500000)">+50만</button>
-                  <button type="button" class="amt-chip" onclick="clearAmount()">초기화</button>
+                  <button type="button" class="amt-chip" onclick="clearAmount()">금액 초기화</button>
                 </div>
+                <p class="field-hint">버튼을 누르면 현재 금액에 누적됩니다. (최대 1억 원, 원 단위 숫자만 입력)</p>
               </div>
               <div class="field">
-                <label for="ofPrayer">감사 내용 / 기도제목 (선택)</label>
-                <textarea id="ofPrayer" rows="2" placeholder="함께 기도할 제목을 적어주세요."></textarea>
+                <label for="ofPrayer">감사 내용 및 기도제목 (선택)</label>
+                <textarea id="ofPrayer" name="prayer" rows="2" placeholder="담임목사님과 함께 기도할 제목을 적어주세요."></textarea>
               </div>
 
               <label class="toggle-card" id="receiptToggleCard">
-                <input type="checkbox" id="needReceipt" />
+                <input type="checkbox" id="needReceipt" name="needReceipt" />
                 <div>
                   <strong style="display:block; font-size:0.88rem;">연말정산 기부금영수증 발급 신청</strong>
-                  <span style="font-size:0.76rem; color:var(--muted);">별도 비공개 재정팀 시트로 안전하게 전송됩니다</span>
+                  <span style="font-size:0.76rem; color:var(--muted);">켜시면 영수증 발급에 필요한 생년월일과 주소를 입력하실 수 있습니다</span>
                 </div>
                 <span class="switch-track" aria-hidden="true"></span>
               </label>
 
-              <div id="receiptExtra" style="display:none; padding:12px; border-radius:10px; background:var(--accent-soft); margin-bottom:12px;">
-                <div class="field"><label for="ofBirth">생년월일 6자리</label><input id="ofBirth" type="text" placeholder="예: 580412" maxlength="6" /></div>
-                <div class="field" style="margin-bottom:0;"><label for="ofAddr">주소 (영수증 기재용)</label><input id="ofAddr" type="text" placeholder="예: 서울특별시 강남구 소망로 45" /></div>
+              <div id="receiptExtra" class="receipt-extra">
+                <div class="field">
+                  <label for="ofBirth">생년월일 6자리 (재정 등록 확인용)</label>
+                  <input id="ofBirth" name="birth" type="text" inputmode="numeric" placeholder="예: 580412" maxlength="6" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="ofAddr">주소 (기부금영수증 기재용)</label>
+                  <input id="ofAddr" name="address" type="text" placeholder="예: 서울특별시 강남구 압구정로 152" />
+                </div>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width:100%;">헌금 기도제목 · 영수증 신청 전송</button>
+              <button type="submit" id="ofSubmitBtn" class="btn btn-primary" style="width:100%;">헌금 기도제목 접수하기</button>
             </form>
           </div>
         </div>
@@ -706,14 +792,14 @@
         </div>
         <div class="table-card">
           <table>
-            <thead><tr><th>예배명</th><th>시간</th><th>장소</th></tr></thead>
+            <thead><tr><th scope="col">예배명</th><th scope="col">시간</th><th scope="col">장소</th></tr></thead>
             <tbody id="worshipTableBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- Location with Real Map Embed + Objective Navigation Bar -->
+    <!-- Location with Naver Map Primary UI -->
     <section id="location" class="bg-soft">
       <div class="wrap">
         <div class="sec-head">
@@ -721,18 +807,19 @@
           <h2>교회 위치 및 주차 안내</h2>
         </div>
         <div class="location-grid">
-          <div class="map-frame-card">
-            <iframe id="mapEmbed" class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="교회 위치 지도"></iframe>
+          <div class="naver-map-card">
+            <div class="naver-map-canvas" id="naverMapCanvas">
+              <div class="map-pin-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+                <span id="mapPinChurch">소망나눔교회</span>
+              </div>
+              <div class="map-addr-pill" id="mapPinAddress">서울특별시 강남구 압구정로 152</div>
+              <p style="font-size:0.82rem; color:var(--muted);">아래 <strong>네이버 지도</strong> 버튼을 누르시면 실시간 길찾기와 대중교통 경로를 바로 확인하실 수 있습니다.</p>
+            </div>
             <div class="map-launch-bar">
-              <a id="naverMapLink" class="map-link-btn" target="_blank" rel="noopener">
-                <span class="map-dot dot-naver"></span><span>네이버 지도</span>
-              </a>
-              <a id="kakaoMapLink" class="map-link-btn" target="_blank" rel="noopener">
-                <span class="map-dot dot-kakao"></span><span>카카오맵</span>
-              </a>
-              <a id="googleMapLink" class="map-link-btn" target="_blank" rel="noopener">
-                <span class="map-dot dot-google"></span><span>구글 지도</span>
-              </a>
+              <a id="naverMapLink" class="map-link-btn naver-primary" target="_blank" rel="noopener">네이버 지도 열기 (새 창)</a>
+              <a id="naverRouteLink" class="map-link-btn" target="_blank" rel="noopener">네이버 빠른 길찾기</a>
+              <a id="kakaoMapLink" class="map-link-btn" target="_blank" rel="noopener">카카오맵 열기</a>
             </div>
           </div>
 
@@ -754,7 +841,7 @@
               <p id="locElevator"></p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
-              <button type="button" class="btn btn-outline btn-sm" id="copyAddrBtn">주소 복사</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyAddrBtn">전체 주소 복사</button>
               <a id="locCallBtn" href="tel:02-123-4567" class="btn btn-primary btn-sm">교회 전화걸기</a>
             </div>
           </div>
@@ -764,10 +851,13 @@
   </main>
 
   <footer>
-    <div class="wrap" id="footerInfo"></div>
+    <div class="wrap footer-inner">
+      <div id="footerInfo"></div>
+      <a href="admin.html" class="footer-admin">교역자·행정 관리</a>
+    </div>
   </footer>
 
-  <!-- Mobile Bottom Quick Bar (5-Button Thumb Navigation) -->
+  <!-- Mobile Bottom Quick Bar -->
   <nav class="mobile-bottom-bar" aria-label="모바일 빠른 메뉴">
     <a id="mobPhoneLink" href="tel:02-123-4567">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.5 2.7a2 2 0 0 1-.6 1.8L8.6 10.5a16 16 0 0 0 4.9 4.9l1.3-1.3a2 2 0 0 1 1.8-.6l2.7.5a2 2 0 0 1 1.7 2z"/></svg>
@@ -792,41 +882,77 @@
   </nav>
 
   <!-- Gallery Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" onclick="if(event.target===this) closeLightbox()">
     <div class="lightbox-box">
       <img id="lbImg" src="" alt="" />
       <div class="lightbox-cap">
         <div><strong id="lbTitle"></strong><p id="lbDesc" style="font-size:0.82rem; color:var(--muted);"></p></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeLightbox()">닫기</button>
+        <button type="button" id="lbCloseBtn" class="btn btn-outline btn-sm" onclick="closeLightbox()">닫기</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">복사되었습니다.</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="site-data.js"></script>
+  <script src="site-data.js?v=4"></script>
   <script>
+    applySavedFontSize();
+
     let data = loadChurchData();
     let currentAcctIdx = 0;
+    let lastFocusedEl = null;
+
+    const depName = document.getElementById("depName");
+    const depSuffix = document.getElementById("depSuffix");
+    const depResult = document.getElementById("depResult");
+    const ofAmount = document.getElementById("ofAmount");
+    const needReceipt = document.getElementById("needReceipt");
+    const receiptExtra = document.getElementById("receiptExtra");
+    const ofSubmitBtn = document.getElementById("ofSubmitBtn");
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    function setFontSize(size, btn) {
-      document.documentElement.classList.remove("font-lg", "font-xl");
-      if (size === "lg") document.documentElement.classList.add("font-lg");
-      if (size === "xl") document.documentElement.classList.add("font-xl");
-      document.querySelectorAll(".font-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function toggleDrawer(open) {
-      document.getElementById("mobileDrawer").classList.toggle("open", open);
+      const drawer = document.getElementById("mobileDrawer");
+      const openBtn = document.getElementById("menuOpenBtn");
+      drawer.classList.toggle("open", open);
+      openBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        lastFocusedEl = document.activeElement;
+        document.getElementById("drawerCloseBtn").focus();
+      } else if (lastFocusedEl) {
+        lastFocusedEl.focus();
+      }
     }
+
+    function openLightbox(i) {
+      const g = data.gallery[i];
+      if (!g) return;
+      lastFocusedEl = document.activeElement;
+      document.getElementById("lbImg").src = g.img;
+      document.getElementById("lbImg").alt = g.title;
+      document.getElementById("lbTitle").textContent = g.title;
+      document.getElementById("lbDesc").textContent = g.desc;
+      document.getElementById("lightbox").classList.add("open");
+      document.getElementById("lbCloseBtn").focus();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      if (lastFocusedEl) lastFocusedEl.focus();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (document.getElementById("lightbox").classList.contains("open")) closeLightbox();
+        if (document.getElementById("mobileDrawer").classList.contains("open")) toggleDrawer(false);
+      }
+    });
 
     const BOARD_SECTIONS = [
       { type: "교회소식", label: "교회소식", dot: "dot-church" },
@@ -839,58 +965,58 @@
       document.getElementById("boardsGrid").innerHTML = BOARD_SECTIONS.map((sec) => {
         const items = data.news.filter((n) => n.type === sec.type).slice(0, 3);
         const listHtml = items.length
-          ? items.map((n, idx) => `
+          ? items.map((n) => `
               <li>
-                <a href="board.html?type=${encodeURIComponent(sec.type)}&id=${encodeURIComponent(n.id || idx)}">
-                  <span class="board-mini-title">${n.title}</span>
-                  <span class="board-mini-date">${n.date}</span>
+                <a href="board.html?type=${encodeURIComponent(sec.type)}&id=${encodeURIComponent(n.id)}">
+                  <span class="board-mini-title">${escapeHtml(n.title)}</span>
+                  <span class="board-mini-date">${escapeHtml(n.date)}</span>
                 </a>
               </li>`).join("")
-          : `<li style="font-size:0.86rem; color:var(--muted); padding:8px;">등록된 글이 없습니다.</li>`;
+          : `<li style="font-size:0.84rem; color:var(--muted); padding:8px;">등록된 글이 없습니다.</li>`;
 
         return `
           <div class="board-box">
             <div class="board-box-head">
               <div class="board-box-title">
                 <span class="board-dot ${sec.dot}"></span>
-                <h3>${sec.label}</h3>
+                <h3>${escapeHtml(sec.label)}</h3>
               </div>
-              <a class="board-more" href="board.html?type=${encodeURIComponent(sec.type)}">게시판 전체보기 →</a>
+              <a class="board-more" href="board.html?type=${encodeURIComponent(sec.type)}" aria-label="${escapeHtml(sec.label)} 게시판 전체보기">전체보기 →</a>
             </div>
             <ul class="board-mini-list">${listHtml}</ul>
           </div>`;
       }).join("");
     }
 
-    function selectSermon(idx) {
+    function selectSermon(idx, shouldScroll = false) {
       const s = data.sermons[idx];
       if (!s) return;
       const vid = extractYoutubeId(s.youtubeId);
-      document.getElementById("sermonFrame").src = `https://www.youtube.com/embed/${vid}?rel=0`;
+      const frame = document.getElementById("sermonFrame");
+      if (vid) {
+        frame.src = `https://www.youtube.com/embed/${vid}?rel=0`;
+        document.getElementById("openYoutubeLink").href = `https://www.youtube.com/watch?v=${vid}`;
+      }
       document.getElementById("currentSermonLabel").textContent = `${s.title} (${s.verse})`;
-      document.getElementById("openYoutubeLink").href = `https://www.youtube.com/watch?v=${vid}`;
-      document.querySelectorAll(".sermon-btn").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".sermon-btn").forEach((el, i) => {
+        const act = i === idx;
+        el.classList.toggle("active", act);
+        el.setAttribute("aria-pressed", String(act));
+      });
+      if (shouldScroll && window.innerWidth <= 920) {
+        document.getElementById("ytBox").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
-
-    function openLightbox(i) {
-      const g = data.gallery[i];
-      document.getElementById("lbImg").src = g.img;
-      document.getElementById("lbTitle").textContent = g.title;
-      document.getElementById("lbDesc").textContent = g.desc;
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() { document.getElementById("lightbox").classList.remove("open"); }
-
-    const depName = document.getElementById("depName");
-    const depSuffix = document.getElementById("depSuffix");
-    const depResult = document.getElementById("depResult");
-    const ofAmount = document.getElementById("ofAmount");
 
     function updateDepositor() {
       const acct = data.accounts[currentAcctIdx];
-      const name = depName.value.trim() || "김은혜";
+      const name = depName.value.trim();
       const suffix = depSuffix.value.trim();
       const shortCat = (acct ? acct.category : "십일조").replace("헌금", "");
+      if (!name) {
+        depResult.textContent = "성함을 입력해 주세요";
+        return;
+      }
       depResult.textContent = suffix ? `${name}${suffix} ${shortCat}` : `${name} ${shortCat}`;
     }
 
@@ -906,7 +1032,12 @@
       document.getElementById("acctBank").textContent = `${bank.name} (${acct.label})`;
       document.getElementById("acctHolder").textContent = `예금주: ${acct.holder}`;
       document.getElementById("acctNum").textContent = acct.number;
-      document.querySelectorAll(".cat-btn").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+      document.getElementById("selectedOfferingSummary").textContent = `선택 항목: ${acct.category} · ${bank.name} (${acct.number})`;
+      document.querySelectorAll(".cat-btn").forEach((btn, i) => {
+        const act = i === idx;
+        btn.classList.toggle("active", act);
+        btn.setAttribute("aria-pressed", String(act));
+      });
       updateDepositor();
     }
 
@@ -916,7 +1047,7 @@
       document.getElementById("hdrChurchName").textContent = b.churchName;
       document.getElementById("drawerChurchName").textContent = b.churchName;
       document.getElementById("hdrDenom").textContent = b.denomination;
-      document.getElementById("heroMotto").textContent = `${b.denomination} · ${b.motto}`;
+      document.getElementById("heroMotto").textContent = b.denomination ? `${b.denomination} · ${b.motto}` : b.motto;
       document.getElementById("heroTitle").textContent = b.heroTitle;
       document.getElementById("heroDesc").textContent = b.heroDesc;
 
@@ -929,21 +1060,24 @@
 
       const logoSlot = document.getElementById("logoSlot");
       if (b.logoUrl) {
-        logoSlot.innerHTML = `<img src="${b.logoUrl}" alt="${b.churchName} 로고" />`;
+        logoSlot.innerHTML = `<img src="${escapeHtml(b.logoUrl)}" alt="${escapeHtml(b.churchName)} 로고" />`;
       } else {
         logoSlot.innerHTML = `
-          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="48" height="48" rx="12" fill="#1B3B6F"/>
             <path d="M24 10V38M15 20H33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M28.5 34C32.5 31.5 34.5 27.5 33 23.5C31.2 26.2 28.8 27.2 26.8 29.8C25.5 31.5 26.2 33.8 28.5 34Z" fill="#F59E0B"/>
           </svg>`;
       }
 
+      // Naver Map Primary Links
       const encodedAddr = encodeURIComponent(b.address);
-      document.getElementById("mapEmbed").src = `https://maps.google.com/maps?q=${encodedAddr}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+      const encodedFull = encodeURIComponent(`${b.address} ${b.churchName}`);
+      document.getElementById("mapPinChurch").textContent = b.churchName;
+      document.getElementById("mapPinAddress").textContent = `${b.address} ${b.addressDetail}`;
       document.getElementById("naverMapLink").href = `https://map.naver.com/p/search/${encodedAddr}`;
+      document.getElementById("naverRouteLink").href = `https://map.naver.com/p/directions/-/-/-/transit?c=15.00,0,0,0,dh&query=${encodedFull}`;
       document.getElementById("kakaoMapLink").href = `https://map.kakao.com/link/search/${encodedAddr}`;
-      document.getElementById("googleMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodedAddr}`;
       document.getElementById("locAddress").textContent = `${b.address} ${b.addressDetail}`;
       document.getElementById("locPhone").textContent = `${b.phone} (${b.officeHours})`;
       document.getElementById("locParking").textContent = b.parking;
@@ -952,6 +1086,7 @@
 
       const p = data.pastor;
       document.getElementById("pastorPhoto").src = p.photoUrl;
+      document.getElementById("pastorPhoto").alt = `${p.name} 사진`;
       document.getElementById("pastorName").textContent = p.name;
       document.getElementById("pastorBio").textContent = p.bio;
       document.getElementById("pastorQuote").textContent = p.quote;
@@ -961,96 +1096,188 @@
       renderBoards();
 
       document.getElementById("sermonList").innerHTML = data.sermons.map((s, i) => `
-        <button type="button" class="sermon-btn ${i===0 ? "active" : ""}" onclick="selectSermon(${i})">
-          <img src="${s.thumb || DEFAULT_CHURCH_DATA.sermons[0].thumb}" alt="${s.title}" />
-          <div><strong>${s.title}</strong><span>${s.verse} · ${s.date}</span></div>
+        <button type="button" class="sermon-btn ${i===0 ? "active" : ""}" aria-pressed="${i===0}" onclick="selectSermon(${i}, true)">
+          <img src="${escapeHtml(s.thumb || DEFAULT_CHURCH_DATA.sermons[0].thumb)}" alt="" loading="lazy" />
+          <div><strong>${escapeHtml(s.title)}</strong><span>${escapeHtml(s.verse)} · ${escapeHtml(s.date)}</span></div>
         </button>
       `).join("");
-      if (data.sermons.length) selectSermon(0);
+      if (data.sermons.length) selectSermon(0, false);
 
       document.getElementById("galleryGrid").innerHTML = data.gallery.map((g, i) => `
         <button type="button" class="photo-card" onclick="openLightbox(${i})">
-          <div class="thumb"><img src="${g.img}" alt="${g.title}" /></div>
-          <div class="meta"><strong>${g.title}</strong><span>${g.desc}</span></div>
+          <div class="thumb"><img src="${escapeHtml(g.img)}" alt="" loading="lazy" /></div>
+          <div class="meta"><strong>${escapeHtml(g.title)}</strong><span>${escapeHtml(g.desc)}</span></div>
         </button>
       `).join("");
 
       document.getElementById("worshipTableBody").innerHTML = data.worship.map((w) => `
-        <tr><td><strong>${w.name}</strong></td><td>${w.time}</td><td>${w.place}</td></tr>
+        <tr><td><strong>${escapeHtml(w.name)}</strong></td><td>${escapeHtml(w.time)}</td><td>${escapeHtml(w.place)}</td></tr>
       `).join("");
 
       document.getElementById("accountTabs").innerHTML = data.accounts.map((a, i) => `
-        <button type="button" class="cat-btn ${i===0 ? "active" : ""}" onclick="selectAccount(${i})">${a.category}</button>
+        <button type="button" class="cat-btn ${i===0 ? "active" : ""}" aria-pressed="${i===0}" onclick="selectAccount(${i})">${escapeHtml(a.category)}</button>
       `).join("");
       if (data.accounts.length) selectAccount(0);
     }
 
+    // Copy helpers with explicit error feedback
     document.getElementById("copyAddrBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(data.basic.address); showToast("교회 주소가 복사되었습니다."); } catch {}
+      const fullAddr = `${data.basic.address} ${data.basic.addressDetail}`.trim();
+      try {
+        await navigator.clipboard.writeText(fullAddr);
+        showToast(`전체 주소(${fullAddr})가 복사되었습니다.`);
+      } catch {
+        showToast("자동 복사가 지원되지 않습니다. 주소를 직접 선택해 복사해 주세요.");
+      }
     });
-
-    renderAllSections();
-    hydrateFromGoogleSheets(data).then((updated) => {
-      data = updated;
-      renderAllSections();
-    });
-
-    depName.addEventListener("input", () => { updateDepositor(); document.getElementById("ofName").value = depName.value; });
-    depSuffix.addEventListener("input", updateDepositor);
 
     document.getElementById("copyAcctBtn").addEventListener("click", async () => {
-      const num = document.getElementById("acctNum").textContent;
-      try { await navigator.clipboard.writeText(num); showToast(`계좌번호(${num})가 복사되었습니다.`); } catch {}
-    });
-    document.getElementById("copyDepBtn").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(depResult.textContent); showToast(`입금자명(${depResult.textContent})이 복사되었습니다.`); } catch {}
+      const num = document.getElementById("acctNum").textContent.trim();
+      if (!num) { showToast("복사할 계좌번호가 없습니다."); return; }
+      try {
+        await navigator.clipboard.writeText(num);
+        showToast(`계좌번호(${num})가 복사되었습니다.`);
+      } catch {
+        showToast("자동 복사에 실패했습니다. 계좌번호를 길게 눌러 복사해 주세요.");
+      }
     });
 
-    function parseAmount(v) { return Number(String(v).replace(/[^0-9]/g, "")) || 0; }
-    ofAmount.addEventListener("input", () => { const n = parseAmount(ofAmount.value); ofAmount.value = n ? n.toLocaleString("ko-KR") : ""; });
-    function addAmount(d) { ofAmount.value = (parseAmount(ofAmount.value) + d).toLocaleString("ko-KR"); }
+    document.getElementById("copyDepBtn").addEventListener("click", async () => {
+      if (!depName.value.trim()) {
+        showToast("먼저 성함을 입력해 주세요.");
+        depName.focus();
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(depResult.textContent);
+        showToast(`입금자명(${depResult.textContent})이 복사되었습니다.`);
+      } catch {
+        showToast("자동 복사에 실패했습니다. 입금자명을 직접 선택해 복사해 주세요.");
+      }
+    });
+
+    depName.addEventListener("input", updateDepositor);
+    depSuffix.addEventListener("input", updateDepositor);
+
+    const MAX_OFFERING = 100000000;
+    function parseAmount(v) {
+      const raw = String(v).trim();
+      if (raw.includes("-") || raw.includes(".")) return null;
+      const digits = raw.replace(/[^0-9]/g, "");
+      if (!digits) return 0;
+      return Math.min(Number(digits), MAX_OFFERING);
+    }
+
+    ofAmount.addEventListener("input", () => {
+      const n = parseAmount(ofAmount.value);
+      if (n === null) {
+        showToast("원 단위 양의 정수만 입력해 주세요.");
+        ofAmount.value = ofAmount.value.replace(/[-.]/g, "");
+        return;
+      }
+      ofAmount.value = n > 0 ? n.toLocaleString("ko-KR") : "";
+    });
+
+    function addAmount(d) {
+      const cur = parseAmount(ofAmount.value) || 0;
+      ofAmount.value = Math.min(cur + d, MAX_OFFERING).toLocaleString("ko-KR");
+    }
     function clearAmount() { ofAmount.value = ""; }
 
-    const needReceipt = document.getElementById("needReceipt");
-    const receiptExtra = document.getElementById("receiptExtra");
     needReceipt.addEventListener("change", () => {
-      document.getElementById("receiptToggleCard").classList.toggle("on", needReceipt.checked);
-      receiptExtra.style.display = needReceipt.checked ? "block" : "none";
+      const on = needReceipt.checked;
+      document.getElementById("receiptToggleCard").classList.toggle("on", on);
+      receiptExtra.classList.toggle("show", on);
+      ofSubmitBtn.textContent = on ? "헌금 기도제목 · 기부금영수증 신청하기" : "헌금 기도제목 접수하기";
     });
+
+    function isValidKoreanPhone(phone) {
+      return /^0[0-9]{1,2}-?[0-9]{3,4}-?[0-9]{4}$/.test(phone.trim());
+    }
 
     document.getElementById("offeringForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const name = document.getElementById("ofName").value.trim();
+      const phone = document.getElementById("ofPhone").value.trim();
+      if (!name) { showToast("성함을 입력해 주세요."); return; }
+      if (!isValidKoreanPhone(phone)) { showToast("연락처를 010-0000-0000 형식으로 입력해 주세요."); return; }
+      if (needReceipt.checked && !parseAmount(ofAmount.value)) {
+        showToast("기부금영수증 신청 시 헌금 금액을 입력해 주세요.");
+        ofAmount.focus();
+        return;
+      }
+
+      ofSubmitBtn.disabled = true;
+      const prevLabel = ofSubmitBtn.textContent;
+      ofSubmitBtn.textContent = "안전하게 접수하는 중...";
+
       const acct = data.accounts[currentAcctIdx];
-      const payload = {
-        kind: "offering",
+      const res = await postToAppsScript({
+        action: "offering",
         category: acct ? acct.category : "십일조",
-        name: document.getElementById("ofName").value.trim(),
-        phone: document.getElementById("ofPhone").value.trim(),
+        name,
+        phone,
         amount: ofAmount.value.trim() ? `${ofAmount.value.trim()}원` : "",
         needReceipt: needReceipt.checked,
         birth: needReceipt.checked ? document.getElementById("ofBirth").value.trim() : "",
         address: needReceipt.checked ? document.getElementById("ofAddr").value.trim() : "",
         prayer: document.getElementById("ofPrayer").value.trim()
-      };
-      const res = await submitToPrivateSheet(payload);
-      showToast(res.demo ? "비공개 재정팀 채널로 접수되었습니다. (Apps Script URL 연결 시 구글 시트 자동 기록)" : "비공개 재정 구글 시트에 안전하게 접수되었습니다!");
-      e.target.reset();
-      document.getElementById("receiptToggleCard").classList.remove("on");
-      receiptExtra.style.display = "none";
+      });
+
+      ofSubmitBtn.disabled = false;
+      ofSubmitBtn.textContent = prevLabel;
+
+      if (res && res.ok) {
+        showToast("헌금 내역이 교회 재정팀에 안전하게 접수되었습니다.");
+        e.target.reset();
+        document.getElementById("receiptToggleCard").classList.remove("on");
+        receiptExtra.classList.remove("show");
+        ofSubmitBtn.textContent = "헌금 기도제목 접수하기";
+      } else {
+        showToast(res.error || "접수 중 오류가 발생했습니다. 입력하신 내용은 유지됩니다.");
+      }
     });
 
     document.getElementById("newcomerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const payload = {
-        kind: "newcomer",
-        name: document.getElementById("ncName").value.trim(),
-        phone: document.getElementById("ncPhone").value.trim(),
+      const name = document.getElementById("ncName").value.trim();
+      const phone = document.getElementById("ncPhone").value.trim();
+      if (!name) { showToast("성함을 입력해 주세요."); return; }
+      if (!isValidKoreanPhone(phone)) { showToast("연락처를 010-0000-0000 형식으로 입력해 주세요."); return; }
+
+      const btn = document.getElementById("ncSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "접수 중...";
+
+      const res = await postToAppsScript({
+        action: "newcomer",
+        name,
+        phone,
+        visitDate: document.getElementById("ncDate").value,
+        worshipType: document.getElementById("ncWorship").value,
         note: document.getElementById("ncNote").value.trim()
-      };
-      const res = await submitToPrivateSheet(payload);
-      showToast(res.demo ? "새가족 방문 신청이 접수되었습니다. 환영합니다!" : "새가족 신청이 비공개 시트에 접수되었습니다. 환영합니다!");
-      e.target.reset();
+      });
+
+      btn.disabled = false;
+      btn.textContent = "새가족 방문 신청하기";
+
+      if (res && res.ok) {
+        showToast("새가족 방문 신청이 접수되었습니다. 곧 연락드리겠습니다.");
+        e.target.reset();
+      } else {
+        showToast(res.error || "접수 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      }
     });
+
+    renderAllSections();
+    if (typeof hydrateFromGoogleSheets === "function") {
+      hydrateFromGoogleSheets(data).then((result) => {
+        if (result && result.live) {
+          data = result.data;
+          renderAllSections();
+        }
+      });
+    }
   </script>
 </body>
 </html>
