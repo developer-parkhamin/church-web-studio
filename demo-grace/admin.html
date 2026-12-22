@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>교회 홈페이지 관리 시트 (공개 정보 전용)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --white: #ffffff;
+      --primary: #1b3b6f;
+      --accent: #2b6cb0;
+      --line: #d4dce8;
+      --head-bg: #edf2f8;
+      --ink: #111827;
+      --muted: #5b6778;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard Variable", Pretendard, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    }
+    .topbar h1 { font-size: 1rem; font-weight: 700; }
+    .topbar small { display: block; font-size: 0.76rem; color: #bfdbfe; font-weight: 400; }
+    .bar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-save { background: #22c55e; color: #fff; }
+    .btn-save:hover { background: #16a34a; }
+    .btn-light { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--line); }
+    .btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; padding: 5px 9px; font-size: 0.78rem; }
+
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 16px; }
+    .security-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+    }
+
+    /* Spreadsheet-style Tabs */
+    .sheet-tabs {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 0;
+    }
+    .sheet-tab {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+      background: #e9eff6;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .sheet-tab.active { background: var(--white); color: var(--primary); border-color: var(--primary); }
+
+    .sheet-pane {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 10px 10px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+    .sheet-pane.active { display: block; }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sheet-head h2 { font-size: 1rem; color: var(--primary); }
+
+    /* Spreadsheet Grid Table */
+    .grid-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+    table.sheet {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    table.sheet th {
+      background: var(--head-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: left;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+    }
+    table.sheet td {
+      border: 1px solid var(--line);
+      padding: 4px;
+      vertical-align: top;
+      background: #fff;
+    }
+    table.sheet td.key-cell {
+      width: 190px;
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    table.sheet input[type="text"],
+    table.sheet select,
+    table.sheet textarea {
+      width: 100%;
+      border: 1px solid transparent;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: transparent;
+      border-radius: 4px;
+    }
+    table.sheet input:focus,
+    table.sheet select:focus,
+    table.sheet textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #f8fbff;
+    }
+    .logo-preview-row { display: flex; align-items: center; gap: 10px; padding: 4px 8px; }
+    .logo-preview-row img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 11px 20px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>교회 홈페이지 관리 시트 (스프레드시트형 CMS)</h1>
+      <small>예배시간·교회명·로고·전화번호·주소·주차·계좌 은행·소식/경조사 등 공개 정보만 편집합니다</small>
+    </div>
+    <div class="bar-actions">
+      <button type="button" class="btn btn-save" onclick="saveAll()">저장 &amp; 홈페이지 반영</button>
+      <button type="button" class="btn btn-light" onclick="exportJson()">JSON 백업</button>
+      <button type="button" class="btn btn-light" onclick="resetDefaults()">기본값 복원</button>
+      <a href="index.html" target="_blank" class="btn btn-light">홈페이지 확인 ↗</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="security-banner">
+      <strong>보안 분리 안내:</strong> 이 관리 시트는 홈페이지에 공개되는 정보(예배시간, 주소, 주차, 담임목사 인사말, 헌금 계좌번호, 교회·교우·선교 소식)만 관리합니다. 성도 개인정보나 기부금영수증·재정 내역 같은 민감정보는 이곳에 저장하지 않고 별도 비공개 재정 시스템으로 분리 운영합니다.
+    </div>
+
+    <div class="sheet-tabs" role="tablist">
+      <button class="sheet-tab active" onclick="openTab('basic', this)">1. 기본·주소·주차·로고</button>
+      <button class="sheet-tab" onclick="openTab('pastor', this)">2. 담임목사 인사말</button>
+      <button class="sheet-tab" onclick="openTab('worship', this)">3. 예배 시간표</button>
+      <button class="sheet-tab" onclick="openTab('accounts', this)">4. 헌금 계좌·은행 선택</button>
+      <button class="sheet-tab" onclick="openTab('sermons', this)">5. 설교 영상</button>
+      <button class="sheet-tab" onclick="openTab('news', this)">6. 교회·결혼·부고·선교 소식</button>
+    </div>
+
+    <!-- Tab 1: Basic Info -->
+    <div class="sheet-pane active" id="pane-basic">
+      <div class="sheet-head"><h2>기본 정보 · 로고 · 전화 · 주소 · 주차</h2></div>
+      <div class="grid-wrap">
+        <table class="sheet">
+          <tbody>
+            <tr><td class="key-cell">교회명</td><td><input type="text" id="b-churchName" /></td></tr>
+            <tr><td class="key-cell">소속 교단</td><td><input type="text" id="b-denomination" /></td></tr>
+            <tr><td class="key-cell">연도 표어</td><td><input type="text" id="b-motto" /></td></tr>
+            <tr><td class="key-cell">메인 제목 (줄바꿈 가능)</td><td><textarea id="b-heroTitle" rows="2"></textarea></td></tr>
+            <tr><td class="key-cell">메인 설명</td><td><textarea id="b-heroDesc" rows="2"></textarea></td></tr>
+            <tr>
+              <td class="key-cell">교회 로고 이미지</td>
+              <td>
+                <div class="logo-preview-row">
+                  <img id="logoPreview" src="" alt="" style="display:none;" />
+                  <input type="text" id="b-logoUrl" placeholder="이미지 URL 입력 (비워두면 기본 SVG 심볼 사용)" />
+                  <input type="file" id="logoFile" accept="image/*" style="max-width:190px;" />
+                </div>
+              </td>
+            </tr>
+            <tr><td class="key-cell">대표 전화번호</td><td><input type="text" id="b-phone" /></td></tr>
+            <tr><td class="key-cell">행정실 운영시간</td><td><input type="text" id="b-officeHours" /></td></tr>
+            <tr><td class="key-cell">도로명 주소 (지도 Embed 자동연동)</td><td><input type="text" id="b-address" /></td></tr>
+            <tr><td class="key-cell">상세 주소 (층/건물명)</td><td><input type="text" id="b-addressDetail" /></td></tr>
+            <tr><td class="key-cell">주차 안내</td><td><input type="text" id="b-parking" /></td></tr>
+            <tr><td class="key-cell">승강기 / 편의 안내</td><td><input type="text" id="b-elevator" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 2: Pastor -->
+    <div class="sheet-pane" id="pane-pastor">
+      <div class="sheet-head"><h2>담임목사 인사말 및 프로필 사진</h2></div>
+      <div class="grid-wrap">
+        <table class="sheet">
+          <tbody>
+            <tr><td class="key-cell">담임목사 성함/직분</td><td><input type="text" id="p-name" /></td></tr>
+            <tr><td class="key-cell">약력 / 연회</td><td><input type="text" id="p-bio" /></td></tr>
+            <tr><td class="key-cell">대표 한 줄 말씀</td><td><input type="text" id="p-quote" /></td></tr>
+            <tr><td class="key-cell">인사말 본문</td><td><textarea id="p-greeting" rows="5"></textarea></td></tr>
+            <tr><td class="key-cell">인물 사진 URL</td><td><input type="text" id="p-photoUrl" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: Worship -->
+    <div class="sheet-pane" id="pane-worship">
+      <div class="sheet-head">
+        <h2>예배 시간표 시트</h2>
+        <button type="button" class="btn btn-outline" onclick="addWorshipRow()">+ 예배 행 추가</button>
+      </div>
+      <div class="grid-wrap">
+        <table class="sheet">
+          <thead><tr><th>예배명</th><th>예배 시간</th><th>장소</th><th style="width:72px;">삭제</th></tr></thead>
+          <tbody id="worshipRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 4: Accounts & Bank Selector -->
+    <div class="sheet-pane" id="pane-accounts">
+      <div class="sheet-head">
+        <h2>헌금 계좌 및 은행 선택 시트</h2>
+        <button type="button" class="btn btn-outline" onclick="addAccountRow()">+ 계좌 항목 추가</button>
+      </div>
+      <div class="grid-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th>헌금 항목</th>
+              <th>은행 선택</th>
+              <th>용도 표기</th>
+              <th>계좌번호</th>
+              <th>예금주</th>
+              <th style="width:72px;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="accountRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 5: Sermons -->
+    <div class="sheet-pane" id="pane-sermons">
+      <div class="sheet-head">
+        <h2>유튜브 설교 영상 시트</h2>
+        <button type="button" class="btn btn-outline" onclick="addSermonRow()">+ 설교 추가</button>
+      </div>
+      <div class="grid-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th>설교 제목</th>
+              <th>성경 본문</th>
+              <th>날짜/예배</th>
+              <th>유튜브 URL 또는 ID</th>
+              <th style="width:72px;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="sermonRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 6: News / Wedding / Obituary / Mission -->
+    <div class="sheet-pane" id="pane-news">
+      <div class="sheet-head">
+        <h2>교회소식 · 교우동정(결혼/부고) · 선교소식 시트</h2>
+        <button type="button" class="btn btn-outline" onclick="addNewsRow()">+ 소식 행 추가</button>
+      </div>
+      <div class="grid-wrap">
+        <table class="sheet">
+          <thead>
+            <tr>
+              <th style="width:120px;">구분</th>
+              <th style="width:115px;">날짜</th>
+              <th>제목</th>
+              <th>상세 내용</th>
+              <th style="width:72px;">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="newsRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">저장되었습니다.</div>
+
+  <script src="site-data.js"></script>
+  <script>
+    let data = loadChurchData();
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function openTab(name, btn) {
+      document.querySelectorAll(".sheet-pane").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".sheet-tab").forEach((b) => b.classList.remove("active"));
+      document.getElementById("pane-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderBasicAndPastor() {
+      const b = data.basic;
+      ["churchName","denomination","motto","heroTitle","heroDesc","logoUrl","phone","officeHours","address","addressDetail","parking","elevator"].forEach((k) => {
+        document.getElementById("b-" + k).value = b[k] || "";
+      });
+      updateLogoPreview(b.logoUrl);
+
+      const p = data.pastor;
+      ["name","bio","quote","greeting","photoUrl"].forEach((k) => {
+        document.getElementById("p-" + k).value = p[k] || "";
+      });
+    }
+
+    function updateLogoPreview(url) {
+      const img = document.getElementById("logoPreview");
+      if (url) { img.src = url; img.style.display = "block"; }
+      else { img.style.display = "none"; }
+    }
+
+    document.getElementById("logoFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("b-logoUrl").value = reader.result;
+        updateLogoPreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function bankOptionsHtml(selectedKey) {
+      return Object.entries(BANK_CATALOG)
+        .map(([k, v]) => `<option value="${k}" ${k === selectedKey ? "selected" : ""}>${v.name}</option>`)
+        .join("");
+    }
+
+    function renderWorship() {
+      document.getElementById("worshipRows").innerHTML = data.worship.map((w, i) => `
+        <tr>
+          <td><input type="text" value="${esc(w.name)}" data-w="${i}" data-f="name" /></td>
+          <td><input type="text" value="${esc(w.time)}" data-w="${i}" data-f="time" /></td>
+          <td><input type="text" value="${esc(w.place)}" data-w="${i}" data-f="place" /></td>
+          <td style="text-align:center;"><button type="button" class="btn btn-danger" onclick="delWorship(${i})">삭제</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAccounts() {
+      document.getElementById("accountRows").innerHTML = data.accounts.map((a, i) => `
+        <tr>
+          <td><input type="text" value="${esc(a.category)}" data-a="${i}" data-f="category" /></td>
+          <td><select data-a="${i}" data-f="bankKey">${bankOptionsHtml(a.bankKey)}</select></td>
+          <td><input type="text" value="${esc(a.label)}" data-a="${i}" data-f="label" /></td>
+          <td><input type="text" value="${esc(a.number)}" data-a="${i}" data-f="number" /></td>
+          <td><input type="text" value="${esc(a.holder)}" data-a="${i}" data-f="holder" /></td>
+          <td style="text-align:center;"><button type="button" class="btn btn-danger" onclick="delAccount(${i})">삭제</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSermons() {
+      document.getElementById("sermonRows").innerHTML = data.sermons.map((s, i) => `
+        <tr>
+          <td><input type="text" value="${esc(s.title)}" data-s="${i}" data-f="title" /></td>
+          <td><input type="text" value="${esc(s.verse)}" data-s="${i}" data-f="verse" /></td>
+          <td><input type="text" value="${esc(s.date)}" data-s="${i}" data-f="date" /></td>
+          <td><input type="text" value="${esc(s.youtubeId)}" data-s="${i}" data-f="youtubeId" /></td>
+          <td style="text-align:center;"><button type="button" class="btn btn-danger" onclick="delSermon(${i})">삭제</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function renderNews() {
+      const types = ["교회소식", "결혼", "부고", "선교소식"];
+      document.getElementById("newsRows").innerHTML = data.news.map((n, i) => `
+        <tr>
+          <td>
+            <select data-n="${i}" data-f="type">
+              ${types.map((t) => `<option value="${t}" ${t === n.type ? "selected" : ""}>${t}</option>`).join("")}
+            </select>
+          </td>
+          <td><input type="text" value="${esc(n.date)}" data-n="${i}" data-f="date" /></td>
+          <td><input type="text" value="${esc(n.title)}" data-n="${i}" data-f="title" /></td>
+          <td><textarea rows="2" data-n="${i}" data-f="summary">${esc(n.summary)}</textarea></td>
+          <td style="text-align:center;"><button type="button" class="btn btn-danger" onclick="delNews(${i})">삭제</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function esc(v) {
+      return String(v || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function collectTables() {
+      ["churchName","denomination","motto","heroTitle","heroDesc","logoUrl","phone","officeHours","address","addressDetail","parking","elevator"].forEach((k) => {
+        data.basic[k] = document.getElementById("b-" + k).value.trim();
+      });
+      ["name","bio","quote","greeting","photoUrl"].forEach((k) => {
+        data.pastor[k] = document.getElementById("p-" + k).value.trim();
+      });
+
+      document.querySelectorAll("[data-w]").forEach((el) => {
+        data.worship[Number(el.dataset.w)][el.dataset.f] = el.value.trim();
+      });
+      document.querySelectorAll("[data-a]").forEach((el) => {
+        data.accounts[Number(el.dataset.a)][el.dataset.f] = el.value.trim();
+      });
+      document.querySelectorAll("[data-s]").forEach((el) => {
+        const val = el.value.trim();
+        data.sermons[Number(el.dataset.s)][el.dataset.f] = el.dataset.f === "youtubeId" ? extractYoutubeId(val) : val;
+      });
+      document.querySelectorAll("[data-n]").forEach((el) => {
+        data.news[Number(el.dataset.n)][el.dataset.f] = el.value.trim();
+      });
+    }
+
+    function addWorshipRow() { collectTables(); data.worship.push({ name: "새 예배", time: "오전 11:00", place: "본당" }); renderWorship(); }
+    function delWorship(i) { collectTables(); data.worship.splice(i, 1); renderWorship(); }
+
+    function addAccountRow() { collectTables(); data.accounts.push({ category: "특별헌금", bankKey: "kb", label: "특별재정", number: "", holder: data.basic.churchName }); renderAccounts(); }
+    function delAccount(i) { collectTables(); data.accounts.splice(i, 1); renderAccounts(); }
+
+    function addSermonRow() { collectTables(); data.sermons.unshift({ title: "새 설교 제목", verse: "성경 본문", date: "2026.12.27", youtubeId: "LXb3EKWsInQ", thumb: DEFAULT_CHURCH_DATA.sermons[0].thumb }); renderSermons(); }
+    function delSermon(i) { collectTables(); data.sermons.splice(i, 1); renderSermons(); }
+
+    function addNewsRow() { collectTables(); data.news.unshift({ type: "교회소식", date: "2026.12.22", title: "새 소식 제목", summary: "내용을 입력해 주세요." }); renderNews(); }
+    function delNews(i) { collectTables(); data.news.splice(i, 1); renderNews(); }
+
+    function saveAll() {
+      collectTables();
+      saveChurchData(data);
+      showToast("저장 완료! 홈페이지(index.html)를 새로고침하면 즉시 반영됩니다.");
+    }
+
+    function exportJson() {
+      collectTables();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "church-config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetDefaults() {
+      if (!confirm("모든 공개 설정을 기본값으로 되돌릴까요?")) return;
+      localStorage.removeItem(CHURCH_STORAGE_KEY);
+      data = loadChurchData();
+      renderAll();
+      showToast("기본값으로 복원되었습니다.");
+    }
+
+    function renderAll() {
+      renderBasicAndPastor();
+      renderWorship();
+      renderAccounts();
+      renderSermons();
+      renderNews();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
