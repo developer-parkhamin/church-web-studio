@@ -6,7 +6,7 @@ const CHURCH_STORAGE_KEY = "somang_church_public_cms_v3";
 // 아래에 붙여넣으면:
 //   - GET  → 공개 구글 시트(기본정보/예배/계좌/설교/4개 게시판)에서 실시간 로드
 //   - POST → 비공개 재정·영수증·새가족 구글 시트로 안전하게 전송 (외부 열람 불가)
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEUq-12fvwVIBCQTsnkaiILZ7Imf-A11xafK9yOjx1BNyX5Drbrkd6EtrKYg5ucPso1g/exec";
 
 const GOOGLE_SHEET_CSV = {
   newsUrl: "",
