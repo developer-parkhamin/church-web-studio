@@ -3,7 +3,7 @@ const CHURCH_STORAGE_KEY = "somang_church_public_cms_v4";
 const FONT_SIZE_KEY = "somang_church_font_size_v1";
 
 // Google Apps Script 웹 앱 주소 (GET: 공개 CMS 읽기 / POST: 비공개 시트 쓰기 및 인증된 관리자 API)
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEUq-12fvwVIBCQTsnkaiILZ7Imf-A11xafK9yOjx1BNyX5Drbrkd6EtrKYg5ucPso1g/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6NcuPZnwUsFjZ3m1BsIFwc9RgEQGuGqKoRbR5dfdOQe2K6Vs6maD4C8ySkxbCqbqaBw/exec";
 
 // 네이버 클라우드 플랫폼 Maps Client ID (입력 시 실제 인터랙티브 네이버 지도 자동 활성화)
 const NAVER_MAP_CLIENT_ID = "";
