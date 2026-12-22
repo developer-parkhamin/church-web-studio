@@ -1,60 +1,65 @@
 // 본인 카카오톡 채널 URL을 생성 후 아래 주소만 교체하면 전체 버튼이 자동 반영됩니다.
-// 예: "https://pf.kakao.com/_xAbCdE/chat"
 const KAKAO_CHANNEL_URL = "https://pf.kakao.com/_graceweb/chat";
 
 const DEMOS = {
   classic: {
-    themeClass: "theme-classic",
     styleName: "따뜻한 클래식형",
-    tag: "추천 · 전통/중형교회",
-    title: "따뜻하고 안정감 있는 아이보리 & 골드 톤",
-    desc: "담임목사님 인사말, 예배 시간표, 주보 다운로드, 오시는 길이 한눈에 정돈되어 어르신 성도님도 편하게 볼 수 있는 큰 글씨 중심 디자인입니다.",
-    highlights: [
-      "큰 가독성 타이포그래피 & 편안한 명도 대비",
-      "예배 시간표 + 네이버/카카오 지도 원클릭 길찾기",
-      "최신 설교 영상 & 온라인 주보 바로가기",
-    ],
-    church: "소망나눔교회",
-    verse: '"너희는 세상의 빛이라" (마 5:14)',
+    url: "https://somang-church.kr",
+    denom: "대한예수교장로회(통합)",
     headline: "하나님의 사랑이 머무는 따뜻한 공동체",
+    verse: '"너희는 세상의 빛이라" (마태복음 5:14)',
+    heroImage: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80",
+    tag: "추천 · 전통/중형교회",
+    title: "따뜻하고 안정감 있는 아이보리 & 딥네이비",
+    desc: "어르신 성도님도 스마트폰에서 편안하게 읽으실 수 있도록 넉넉한 글자 크기와 명확한 대비로 설계했습니다. 담임목사 인사말, 예배시간표, 최신 주일설교, 주보, 오시는 길이 한눈에 정돈됩니다.",
+    highlights: [
+      "교단 표기 및 교회 표어 중심의 신뢰감 있는 첫 화면",
+      "유튜브 설교 영상 클릭 즉시 재생 (사이트 이탈 없음)",
+      "네이버 지도·카카오맵·전화걸기 원터치 버튼",
+    ],
   },
   modern: {
-    themeClass: "theme-modern",
-    styleName: "모던 미니멀형",
-    tag: "추천 · 도심/개척교회",
-    title: "깔끔하고 세련된 매거진 감성 미니멀 톤",
-    desc: "불필요한 장식을 덜어내고 교회의 비전과 최신 설교 영상에 집중하는 현대적인 레이아웃으로, 2040 새가족에게 높은 신뢰감을 줍니다.",
-    highlights: [
-      "유튜브 설교 영상 중심의 깔끔한 히어로 섹션",
-      "여백이 살아있는 현대적인 그리드 구성",
-      "새가족 온라인 방문 예약 폼 최적화",
-    ],
-    church: "더그레이스교회",
-    verse: '"오직 은혜로, 새롭게" (고후 5:17)',
+    styleName: "모던 에디토리얼형",
+    url: "https://thegrace.kr",
+    denom: "대한예수교장로회(합동)",
     headline: "일상 속에서 복음을 살아내는 교회",
+    verse: '"그런즉 누구든지 그리스도 안에 있으면 새로운 피조물이라" (고후 5:17)',
+    heroImage: "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1200&q=80",
+    tag: "추천 · 도심/개척교회",
+    title: "여백과 타이포가 돋보이는 모던 에디토리얼",
+    desc: "복잡한 배너를 덜어내고 교회의 비전과 최신 주일설교에 시선이 모이도록 설계한 현대적 스타일입니다. 2040 젊은 가정과 도심 개척교회에 높은 만족도를 드립니다.",
+    highlights: [
+      "잡지처럼 정돈된 여백 중심의 세련된 그리드",
+      "새가족 온라인 방문 예약 & 예배 안내 강조",
+      "유튜브·인스타그램 채널 허브 통합 구성",
+    ],
   },
   youth: {
-    themeClass: "theme-youth",
-    styleName: "청년·비전형",
-    tag: "추천 · 청년부/다음세대 중심 교회",
-    title: "생동감 있는 블루·틸 그라데이션 비전 톤",
-    desc: "소그룹·수련회·찬양집회 일정과 사역 사진을 생생하게 보여주는 역동적인 스타일로, 다음세대와 청년 사역이 활발한 교회에 잘 어울립니다.",
-    highlights: [
-      "부서별(청년부·중고등부·주일학교) 카드 구성",
-      "인스타그램·유튜브 채널 통합 링크 허브",
-      "행사·수련회 신청 링크 강조 배너",
-    ],
-    church: "새물결비전교회",
-    verse: '"일어나라 빛을 발하라" (사 60:1)',
+    styleName: "비전·다음세대형",
+    url: "https://newwave-vision.kr",
+    denom: "기독교대한감리회",
     headline: "다음세대를 깨우고 세상을 축복하는 공동체",
+    verse: '"일어나라 빛을 발하라" (이사야 60:1)',
+    heroImage: "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1200&q=80",
+    tag: "추천 · 청년·다음세대 활발한 교회",
+    title: "생동감 있는 사역 중심 비전 레이아웃",
+    desc: "주일학교·중고등부·청년부 등 부서별 사역과 수련회·찬양집회 소식을 생생하게 전달하는 역동적인 구성입니다.",
+    highlights: [
+      "부서별 전용 카드 및 사역 사진 갤러리",
+      "찬양·설교 유튜브 재생목록 자동 연동",
+      "행사·소그룹 신청 링크 강조 배너",
+    ],
   },
 };
 
-const demoStage = document.getElementById("demoStage");
-const tabButtons = document.querySelectorAll(".tab-btn");
+const tabButtons = document.querySelectorAll(".tab-pill");
 const styleSelect = document.getElementById("styleSelect");
 const planSelect = document.getElementById("planSelect");
+const denominationSelect = document.getElementById("denomination");
+const customDenomRow = document.getElementById("customDenomRow");
+const customDenominationInput = document.getElementById("customDenomination");
 const addonChecks = document.querySelectorAll(".addon-check");
+const featureChecks = document.querySelectorAll(".feature-check");
 const estimatedPriceEl = document.getElementById("estimatedPrice");
 const estimateBreakdownEl = document.getElementById("estimateBreakdown");
 const orderForm = document.getElementById("orderForm");
@@ -74,16 +79,17 @@ function renderDemo(key) {
   if (!data) return;
   currentDemoKey = key;
 
-  demoStage.className = `demo-stage ${data.themeClass}`;
+  document.getElementById("demoUrl").textContent = data.url;
+  document.getElementById("demoDenom").textContent = data.denom;
+  document.getElementById("demoHeadline").textContent = data.headline;
+  document.getElementById("demoVerse").textContent = data.verse;
+  document.getElementById("demoHeroImg").style.backgroundImage = `url("${data.heroImage}")`;
   document.getElementById("demoTag").textContent = data.tag;
   document.getElementById("demoTitle").textContent = data.title;
   document.getElementById("demoDesc").textContent = data.desc;
-  document.getElementById("previewChurch").textContent = data.church;
-  document.getElementById("previewVerse").textContent = data.verse;
-  document.getElementById("previewHeadline").textContent = data.headline;
-
-  const listEl = document.getElementById("demoHighlights");
-  listEl.innerHTML = data.highlights.map((item) => `<li>${item}</li>`).join("");
+  document.getElementById("demoHighlights").innerHTML = data.highlights
+    .map((item) => `<li>${item}</li>`)
+    .join("");
 
   tabButtons.forEach((btn) => {
     const active = btn.dataset.demo === key;
@@ -98,6 +104,12 @@ tabButtons.forEach((btn) => {
 
 document.getElementById("demoSelectBtn").addEventListener("click", () => {
   styleSelect.value = DEMOS[currentDemoKey].styleName;
+});
+
+denominationSelect.addEventListener("change", () => {
+  const isCustom = denominationSelect.value === "기타(직접입력)";
+  customDenomRow.classList.toggle("hidden", !isCustom);
+  customDenominationInput.required = isCustom;
 });
 
 function updateEstimate() {
@@ -136,25 +148,30 @@ document.querySelectorAll(".select-plan").forEach((btn) => {
 
 function buildSummary() {
   const churchName = document.getElementById("churchName").value.trim();
+  const denom =
+    denominationSelect.value === "기타(직접입력)"
+      ? customDenominationInput.value.trim() || "기타"
+      : denominationSelect.value;
+  const churchSize = document.getElementById("churchSize").value;
+  const churchRegion = document.getElementById("churchRegion").value.trim() || "(미입력)";
   const contactName = document.getElementById("contactName").value.trim();
   const contactPhone = document.getElementById("contactPhone").value.trim();
   const planText = planSelect.options[planSelect.selectedIndex].textContent;
   const styleText = styleSelect.value;
-  const notes = document.getElementById("notes").value.trim() || "(없음)";
-  const selectedAddons = [...addonChecks]
-    .filter((c) => c.checked)
-    .map((c) => c.value);
+  const features = [...featureChecks].filter((c) => c.checked).map((c) => c.value);
+  const addons = [...addonChecks].filter((c) => c.checked).map((c) => c.value);
+  const links = document.getElementById("links").value.trim() || "(없음)";
 
   return [
     "[은혜웹 스튜디오 · 교회 홈페이지 무료 시안/견적 신청]",
-    `- 교회명: ${churchName}`,
-    `- 담당자: ${contactName}`,
-    `- 연락처: ${contactPhone}`,
-    `- 선택 패키지: ${planText}`,
-    `- 선호 스타일: ${styleText}`,
-    `- 추가 옵션: ${selectedAddons.length ? selectedAddons.join(", ") : "없음"}`,
-    `- 예상 견적: ${estimatedPriceEl.textContent}`,
-    `- 요청사항/링크: ${notes}`,
+    `• 교회명: ${churchName} (${denom})`,
+    `• 규모/지역: ${churchSize} / ${churchRegion}`,
+    `• 담당자: ${contactName} (${contactPhone})`,
+    `• 패키지/스타일: ${planText} / ${styleText}`,
+    `• 필요 기능: ${features.length ? features.join(", ") : "기본 구성"}`,
+    `• 추가 옵션: ${addons.length ? addons.join(", ") : "없음"}`,
+    `• 예상 견적: ${estimatedPriceEl.textContent}`,
+    `• 링크/요청사항: ${links}`,
   ].join("\n");
 }
 
