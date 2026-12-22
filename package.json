@@ -1,0 +1,9 @@
+{
+  "name": "church-web-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "은혜웹 스튜디오 - 교회 홈페이지 외주 수주 사이트 및 운영 플레이북",
+  "scripts": {
+    "dev": "npx serve . -l 3000"
+  }
+}
