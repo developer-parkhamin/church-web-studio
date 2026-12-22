@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>소망나눔교회 — 대한예수교장로회(통합)</title>
-  <meta name="description" content="어르신도 편하게 보는 큰 글씨 교회 홈페이지 — 예배안내, 주일설교, 온라인 헌금, 오시는 길" />
+  <title>소망나눔교회 — 기독교대한감리회</title>
+  <meta name="description" content="기독교대한감리회 소망나눔교회 공식 홈페이지 데모 — 어르신 맞춤 큰 글씨, 담임목사 인사말, 주일설교, 온라인 헌금 및 재정 관리자 연동" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -22,11 +22,11 @@
       --ink-soft: #374151;
       --muted: #5b6778;
       --line: #dce4f0;
-      --shadow: 0 12px 32px rgba(27, 59, 111, 0.08);
+      --shadow: 0 14px 34px rgba(27, 59, 111, 0.09);
     }
 
     html {
-      font-size: 18px; /* 어르신도 편안한 기본 큰 글씨 */
+      font-size: 18px;
       scroll-behavior: smooth;
     }
     html.font-lg { font-size: 20.5px; }
@@ -49,13 +49,14 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, 92%); margin: 0 auto; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1120px, 92%); margin: 0 auto; }
 
-    /* Top Accessibility Bar (Font Size + Call) */
+    /* Top Accessibility Bar */
     .a11y-bar {
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       padding: 8px 0;
     }
     .a11y-inner {
@@ -75,16 +76,12 @@
       border: 1px solid rgba(255, 255, 255, 0.4);
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
-    .font-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: #ffffff;
-    }
+    .font-btn.active { background: #ffffff; color: var(--primary); border-color: #ffffff; }
 
     /* Header */
     header {
@@ -99,22 +96,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 74px;
+      min-height: 78px;
       gap: 16px;
       padding: 8px 0;
     }
-    .church-logo { display: flex; align-items: center; gap: 10px; }
-    .logo-badge {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: var(--primary); color: #fff;
-      display: grid; place-items: center; font-weight: 700; font-size: 1.05rem;
+    .church-logo { display: flex; align-items: center; gap: 12px; }
+    .logo-svg { width: 44px; height: 44px; flex-shrink: 0; }
+    .church-logo strong {
+      display: block;
+      font-family: "Noto Serif KR", serif;
+      font-size: 1.18rem;
+      line-height: 1.2;
+      color: var(--primary);
     }
-    .church-logo strong { display: block; font-family: "Noto Serif KR", serif; font-size: 1.15rem; line-height: 1.2; color: var(--primary); }
-    .church-logo small { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
-    .nav-links { display: flex; gap: 24px; font-size: 0.94rem; font-weight: 600; color: var(--ink-soft); }
+    .church-logo small { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); }
     .nav-links a:hover { color: var(--primary); }
 
-    /* Buttons: Large, Senior-Friendly Tap Targets */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -123,7 +122,7 @@
       min-height: 50px;
       padding: 12px 22px;
       border-radius: 12px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       font-family: inherit;
       border: 2px solid transparent;
@@ -136,40 +135,39 @@
     .btn-outline { background: #fff; border-color: var(--primary); color: var(--primary); }
     .btn-outline:hover { background: var(--accent-soft); }
     .btn-white { background: #fff; color: var(--primary); }
-    .btn-white:hover { background: #f0f6ff; }
-    .btn-sm { min-height: 42px; padding: 8px 16px; font-size: 0.86rem; }
+    .btn-white:hover { background: #eff6ff; }
+    .btn-sm { min-height: 42px; padding: 8px 15px; font-size: 0.84rem; }
 
-    /* Bright, Uplifting Hero */
+    /* Hero */
     .hero {
       position: relative;
-      padding: 76px 0 96px;
+      padding: 84px 0 104px;
       color: #ffffff;
       background:
-        linear-gradient(115deg, rgba(20, 48, 92, 0.88) 0%, rgba(30, 74, 138, 0.76) 55%, rgba(43, 108, 176, 0.65) 100%),
-        url("https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
+        linear-gradient(110deg, rgba(16, 40, 78, 0.88) 0%, rgba(27, 59, 111, 0.72) 55%, rgba(43, 108, 176, 0.52) 100%),
+        url("https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
     }
-    .hero-inner { max-width: 740px; }
-    .hero-tag {
-      display: inline-block;
+    .hero-inner { max-width: 760px; }
+    .denom-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.35);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 18px;
+      backdrop-filter: blur(4px);
     }
-    .hero h1 { font-size: clamp(1.9rem, 3.8vw, 2.85rem); margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(1.95rem, 3.8vw, 2.95rem); margin-bottom: 16px; }
     .hero p { font-size: 1rem; color: rgba(255, 255, 255, 0.92); margin-bottom: 28px; }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* Senior-Friendly Quick Action Cards (Overlapping Hero) */
-    .quick-strip { margin-top: -48px; position: relative; z-index: 10; }
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
+    /* Quick Cards */
+    .quick-strip { margin-top: -52px; position: relative; z-index: 10; }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .quick-card {
       background: var(--surface);
       border: 2px solid var(--line);
@@ -177,25 +175,96 @@
       padding: 20px 18px;
       box-shadow: var(--shadow);
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 14px;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .quick-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .quick-card strong { font-size: 1.05rem; color: var(--primary); }
-    .quick-card span { font-size: 0.84rem; color: var(--muted); }
+    .q-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--primary);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .quick-card strong { display: block; font-size: 1rem; color: var(--primary); }
+    .quick-card span { font-size: 0.8rem; color: var(--muted); }
 
-    section { padding: 72px 0; }
+    section { padding: 76px 0; }
     .bg-soft { background: var(--bg-soft); }
-    .sec-head { margin-bottom: 34px; }
+    .sec-head { margin-bottom: 36px; }
     .sec-kicker { font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
-    .sec-head h2 { font-size: clamp(1.55rem, 2.7vw, 2.1rem); color: var(--ink); margin-bottom: 8px; }
-    .sec-head p { color: var(--ink-soft); font-size: 0.96rem; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.7vw, 2.15rem); color: var(--ink); margin-bottom: 8px; }
+    .sec-head p { color: var(--ink-soft); font-size: 0.95rem; }
 
-    /* Sermon Player */
+    /* Pastor Greeting with Real Portrait Photo */
+    .pastor-grid {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 40px;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+    .pastor-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-soft);
+    }
+    .pastor-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .pastor-caption {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      background: rgba(27, 59, 111, 0.9);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      backdrop-filter: blur(4px);
+    }
+    .pastor-caption strong { display: block; font-size: 0.94rem; }
+    .pastor-quote {
+      font-family: "Noto Serif KR", serif;
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .pastor-body { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 22px; }
+    .pastor-sign {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pastor-sign small { font-weight: 500; color: var(--muted); }
+
+    /* Visual Ministry Gallery (Breaks up text!) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .photo-card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .photo-card .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+    .photo-card:hover img { transform: scale(1.04); }
+    .photo-card .meta { padding: 16px; }
+    .photo-card strong { display: block; font-size: 0.98rem; color: var(--primary); margin-bottom: 4px; }
+    .photo-card span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Sermon Player with Visual Thumbnails */
     .sermon-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
+      grid-template-columns: 1.3fr 0.7fr;
       gap: 22px;
       background: var(--surface);
       border: 1.5px solid var(--line);
@@ -205,39 +274,49 @@
     }
     .yt-box { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0f172a; }
     .yt-box iframe { width: 100%; height: 100%; border: 0; }
-    .sermon-list { display: flex; flex-direction: column; gap: 10px; }
+    .sermon-list { display: flex; flex-direction: column; gap: 12px; }
     .sermon-btn {
+      display: flex;
+      gap: 12px;
+      align-items: center;
       text-align: left;
-      padding: 16px;
+      padding: 12px;
       border-radius: 12px;
       border: 2px solid var(--line);
       background: var(--bg-soft);
       cursor: pointer;
       font-family: inherit;
     }
-    .sermon-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .sermon-btn strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
-    .sermon-btn span { font-size: 0.8rem; opacity: 0.85; }
-    .sermon-note {
-      margin-top: auto;
-      padding: 12px 14px;
-      background: var(--accent-soft);
-      border-radius: 10px;
-      font-size: 0.8rem;
-      color: var(--primary);
-    }
+    .sermon-btn img { width: 84px; height: 54px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+    .sermon-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sermon-btn strong { display: block; font-size: 0.9rem; line-height: 1.3; margin-bottom: 3px; }
+    .sermon-btn span { font-size: 0.76rem; opacity: 0.85; }
 
-    /* Full Online Offering (High-Readability Senior Design) */
-    .offering-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
+    /* Online Offering + Bank Logos + Custom Toggle + Admin Table */
+    .offering-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
     }
+    .mode-tabs { display: flex; gap: 8px; }
+    .mode-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .offering-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
     .panel {
       background: var(--surface);
       border: 1.5px solid var(--line);
@@ -245,8 +324,8 @@
       padding: 28px;
       box-shadow: var(--shadow);
     }
-    .panel h3 { font-size: 1.25rem; color: var(--primary); margin-bottom: 6px; }
-    .panel-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+    .panel h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 6px; }
+    .panel-sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 18px; }
 
     .cat-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
     .cat-btn {
@@ -256,16 +335,12 @@
       border: 2px solid var(--line);
       background: var(--bg-soft);
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
-    .cat-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .account-box {
       background: var(--accent-soft);
@@ -274,7 +349,15 @@
       padding: 20px;
       margin-bottom: 20px;
     }
-    .acct-bank { font-size: 0.88rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .bank-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .bank-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .bank-kb { background: #ffbc00; color: #534741; }
+    .bank-shinhan { background: #0046ff; color: #ffffff; }
+    .bank-woori { background: #0067ac; color: #ffffff; }
+    .acct-bank { font-size: 0.92rem; font-weight: 700; color: var(--primary); }
     .acct-num {
       display: block;
       font-family: ui-monospace, Consolas, monospace;
@@ -285,31 +368,20 @@
       margin-bottom: 10px;
     }
     .acct-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .acct-holder { font-size: 0.86rem; color: var(--ink-soft); font-weight: 600; }
+    .acct-holder { font-size: 0.84rem; color: var(--ink-soft); font-weight: 600; }
 
-    .depositor-box {
-      border-top: 1.5px solid var(--line);
-      padding-top: 18px;
-    }
-    .depositor-box h4 { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .depositor-box { border-top: 1.5px solid var(--line); padding-top: 18px; }
+    .depositor-box h4 { font-size: 0.94rem; font-weight: 700; margin-bottom: 6px; }
     .two-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .dep-preview {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: var(--bg-soft);
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--bg-soft); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem;
     }
     .dep-preview strong { color: var(--primary); font-size: 1.02rem; }
 
     .field { margin-bottom: 14px; }
-    label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
-    input[type="text"], input[type="tel"], input[type="number"], textarea {
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    input[type="text"], input[type="tel"], textarea {
       width: 100%;
       min-height: 48px;
       padding: 10px 14px;
@@ -322,27 +394,60 @@
     }
     input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15); }
 
-    .check-row {
+    .amount-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .amt-chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .amt-chip:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    /* Sleek Custom Toggle Switch (Replaces Ugly Native Checkbox) */
+    .toggle-card {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      background: var(--bg-soft);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin: 12px 0 16px;
-      cursor: pointer;
-    }
-    .check-row input { width: 20px; height: 20px; accent-color: var(--primary); }
-
-    .receipt-extra {
-      display: none;
-      padding: 14px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
       border-radius: 12px;
-      background: var(--accent-soft);
-      margin-bottom: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--bg-soft);
+      margin: 14px 0 16px;
+      cursor: pointer;
+      user-select: none;
     }
+    .toggle-card.on { border-color: var(--primary); background: var(--accent-soft); }
+    .toggle-text strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .toggle-text span { font-size: 0.78rem; color: var(--muted); }
+    .switch-track {
+      position: relative;
+      width: 50px; height: 28px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+    .toggle-card input { display: none; }
+    .toggle-card.on .switch-track { background: var(--primary); }
+    .toggle-card.on .switch-track::after { transform: translateX(22px); }
+
+    .receipt-extra { display: none; padding: 14px; border-radius: 12px; background: var(--accent-soft); margin-bottom: 14px; }
     .receipt-extra.show { display: block; }
 
     .confirm-box {
@@ -352,12 +457,44 @@
       border-radius: 12px;
       background: #ecfdf3;
       border: 1.5px solid #86efac;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
     .confirm-box.show { display: block; }
     .confirm-box pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; background: #fff; padding: 12px; border-radius: 8px; }
 
-    /* Worship Table */
+    /* Admin Finance Dashboard Panel */
+    .admin-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .admin-panel.show { display: block; }
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .admin-notice {
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      font-size: 0.84rem;
+      margin-bottom: 18px;
+    }
+    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+    th { background: var(--bg-soft); color: var(--primary); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* Worship & Location */
     .table-card {
       background: var(--surface);
       border: 1.5px solid var(--line);
@@ -365,12 +502,6 @@
       overflow: hidden;
       box-shadow: var(--shadow);
     }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
-    th { background: var(--accent-soft); color: var(--primary); font-weight: 700; }
-    tr:last-child td { border-bottom: 0; }
-
-    /* Location */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .info-card {
       background: var(--surface);
@@ -380,12 +511,12 @@
       box-shadow: var(--shadow);
     }
     .info-card h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 12px; }
-    .info-card p { color: var(--ink-soft); font-size: 0.95rem; }
+    .info-card p { color: var(--ink-soft); font-size: 0.94rem; }
 
     .toast {
       position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
       background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 12px;
-      font-size: 0.9rem; font-weight: 600; opacity: 0; pointer-events: none;
+      font-size: 0.88rem; font-weight: 600; opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease; z-index: 60; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
     .toast.show { opacity: 1; }
@@ -393,23 +524,23 @@
     footer {
       background: var(--primary);
       color: rgba(255, 255, 255, 0.88);
-      padding: 36px 0;
-      font-size: 0.88rem;
+      padding: 38px 0;
+      font-size: 0.86rem;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .nav-links { display: none; }
-      .quick-grid { grid-template-columns: repeat(2, 1fr); }
-      .sermon-grid, .offering-grid, .two-col { grid-template-columns: 1fr; }
+      .quick-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .pastor-grid, .sermon-grid, .offering-grid, .two-col { grid-template-columns: 1fr; }
     }
-    @media (max-width: 520px) {
-      .quick-grid, .two-inputs { grid-template-columns: 1fr; }
+    @media (max-width: 540px) {
+      .quick-grid, .gallery-grid, .two-inputs { grid-template-columns: 1fr; }
       .cat-tabs { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-  <!-- Senior-Friendly Top Font Control Bar -->
+  <!-- Senior-Friendly Top Accessibility Bar -->
   <div class="a11y-bar">
     <div class="wrap a11y-inner">
       <div class="a11y-left">
@@ -429,28 +560,41 @@
   <header>
     <div class="wrap nav-bar">
       <a href="#" class="church-logo">
-        <span class="logo-badge">소</span>
+        <!-- Custom Vector SVG Church Emblem (Original Design — Safe for Demo; Official KMC Logo Applied for Actual KMC Member Churches) -->
+        <svg class="logo-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#1B3B6F"/>
+          <path d="M24 10V38M15 20H33" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M28.5 34C32.5 31.5 34.5 27.5 33 23.5C31.2 26.2 28.8 27.2 26.8 29.8C25.5 31.5 26.2 33.8 28.5 34Z" fill="#F59E0B"/>
+          <circle cx="24" cy="20" r="2.2" fill="#93C5FD"/>
+        </svg>
         <div>
           <strong>소망나눔교회</strong>
-          <small>대한예수교장로회(통합)</small>
+          <small>기독교대한감리회</small>
         </div>
       </a>
       <nav class="nav-links">
+        <a href="#pastor">담임목사 인사말</a>
+        <a href="#ministry">교회 생활</a>
         <a href="#sermon">주일설교</a>
         <a href="#offering">온라인 헌금</a>
         <a href="#worship">예배안내</a>
-        <a href="#location">오시는길</a>
       </nav>
       <a href="tel:02-123-4567" class="btn btn-primary btn-sm">교회 전화걸기</a>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="wrap hero-inner">
-        <span class="hero-tag">대한예수교장로회(통합) · 2026 표어 "너희는 세상의 빛이라"</span>
-        <h1>하나님의 사랑이 머무는<br />편안하고 따뜻한 교회, 소망나눔교회</h1>
-        <p>어르신부터 다음세대까지 모든 세대가 함께 예배드리는 공동체입니다. 화면 상단에서 글자 크기를 편하게 키우실 수 있습니다.</p>
+        <span class="denom-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3V21M6 9H18" stroke="#FCD34D" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          기독교대한감리회 · 2026년 표어 "사랑으로 세상을 섬기는 교회"
+        </span>
+        <h1>하나님의 은혜가 머무는<br />따뜻하고 편안한 소망나눔교회</h1>
+        <p>어르신부터 다음세대까지 모든 세대가 말씀 안에서 함께 자라가는 감리교회입니다. 상단에서 글자 크기를 편하게 키우실 수 있습니다.</p>
         <div class="hero-btns">
           <a href="#sermon" class="btn btn-white">최신 주일설교 보기</a>
           <a href="#offering" class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.6);">온라인 헌금 안내</a>
@@ -458,35 +602,106 @@
       </div>
     </section>
 
-    <!-- Big 4 Quick Buttons for Seniors -->
+    <!-- 4 Quick Cards with Clean SVG Icons -->
     <div class="quick-strip">
       <div class="wrap quick-grid">
         <a href="#worship" class="quick-card">
-          <strong>예배 시간 안내</strong>
-          <span>주일 1부 9시 · 2부 11시</span>
+          <div class="q-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div><strong>예배 시간 안내</strong><span>주일 1부 9시 · 2부 11시</span></div>
         </a>
         <a href="#sermon" class="quick-card">
-          <strong>주일 설교 영상</strong>
-          <span>누르시면 바로 재생됩니다</span>
+          <div class="q-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <div><strong>주일 설교 영상</strong><span>누르시면 바로 재생</span></div>
         </a>
         <a href="#offering" class="quick-card">
-          <strong>온라인 헌금</strong>
-          <span>계좌 복사 · 기도제목 접수</span>
+          <div class="q-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <div><strong>온라인 헌금</strong><span>계좌 복사 · 영수증 신청</span></div>
         </a>
         <a href="#location" class="quick-card">
-          <strong>오시는 길 · 주차</strong>
-          <span>지하 1~2층 무료주차</span>
+          <div class="q-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+          </div>
+          <div><strong>오시는 길 · 주차</strong><span>지하 1~2층 무료주차</span></div>
         </a>
       </div>
     </div>
 
-    <!-- Sermon Section -->
+    <!-- Pastor Greeting with Portrait Photo -->
+    <section id="pastor">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">담임목사 인사말</p>
+          <h2>소망나눔교회에 오신 여러분을 축복합니다</h2>
+        </div>
+
+        <div class="pastor-grid">
+          <div class="pastor-photo-wrap">
+            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=900&q=85" alt="소망나눔교회 담임목사" />
+            <div class="pastor-caption">
+              <strong>이요한 담임목사</strong>
+              <span>감리교신학대학교 졸업 · 기독교대한감리회</span>
+            </div>
+          </div>
+          <div>
+            <p class="pastor-quote">"주님 안에서 쉼을 얻고, 말씀으로 다시 일어서는 따뜻한 영적 고향이 되겠습니다."</p>
+            <p class="pastor-body">
+              사랑하는 성도님, 그리고 처음 우리 교회를 찾아주신 귀한 이웃 여러분을 주님의 이름으로 환영합니다.<br /><br />
+              지치고 분주한 일상 속에서 하나님의 따뜻한 위로와 참된 평안을 누리는 예배 공동체를 꿈꾸며
+              소망나눔교회는 매일 기도하고 있습니다. 웨슬리의 경건과 나눔의 정신을 이어받아,
+              어르신 성도님부터 다음세대 아이들까지 모두가 존중받고 사랑받는 건강한 교회가 되겠습니다.
+            </p>
+            <div class="pastor-sign">
+              <span>기독교대한감리회 소망나눔교회 담임목사 이요한</span>
+              <small>샘플 인물 사진</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Church Life Gallery -->
+    <section id="ministry" class="bg-soft">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker">교회 생활 및 사역</p>
+          <h2>함께 예배하고 나누는 소망나눔 공동체</h2>
+          <p>사진으로 미리 만나는 우리 교회의 예배와 다음세대, 속회 나눔 현장입니다.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="photo-card">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=800&q=80" alt="주일 예배" /></div>
+            <div class="meta"><strong>주일 온세대 예배</strong><span>매주 주일 오전 9시 · 11시</span></div>
+          </article>
+          <article class="photo-card">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80" alt="속회 소그룹 나눔" /></div>
+            <div class="meta"><strong>속회 및 성경공부</strong><span>말씀과 삶을 나누는 소그룹</span></div>
+          </article>
+          <article class="photo-card">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="다음세대 교회학교" /></div>
+            <div class="meta"><strong>다음세대 교회학교</strong><span>유치부 · 아동부 · 중고등부</span></div>
+          </article>
+          <article class="photo-card">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=800&q=80" alt="이웃사랑 나눔 사역" /></div>
+            <div class="meta"><strong>지역사회 섬김과 선교</strong><span>독거 어르신 반찬 나눔 · 국내외 선교</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sermon Player -->
     <section id="sermon">
       <div class="wrap">
         <div class="sec-head">
           <p class="sec-kicker">주일 설교 말씀</p>
           <h2>유튜브 설교 바로 보기</h2>
-          <p>아래 목록에서 원하시는 설교를 누르시면 큰 화면으로 바로 재생됩니다.</p>
+          <p>오른쪽 설교를 누르시면 큰 화면으로 바로 재생됩니다. (유튜브 공식 임베드 · API 키 불필요)</p>
         </div>
 
         <div class="sermon-grid">
@@ -501,35 +716,44 @@
           </div>
           <div class="sermon-list">
             <button class="sermon-btn active" onclick="selectSermon(this, 'jfKfPfyJRdk')">
-              <strong>광야에서도 길을 내시는 하나님</strong>
-              <span>이사야 43:19 · 주일 2부 예배</span>
+              <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=300&q=80" alt="설교 썸네일 1" />
+              <div>
+                <strong>광야에서도 길을 내시는 하나님</strong>
+                <span>이사야 43:19 · 주일 2부 설교</span>
+              </div>
             </button>
             <button class="sermon-btn" onclick="selectSermon(this, '5qap5aO4i9A')">
-              <strong>감사가 일상을 바꿉니다</strong>
-              <span>데살로니가전서 5:16-18 · 수요예배</span>
+              <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=300&q=80" alt="설교 썸네일 2" />
+              <div>
+                <strong>감사가 일상을 바꿉니다</strong>
+                <span>데살로니가전서 5:16-18 · 수요예배</span>
+              </div>
             </button>
-            <div class="sermon-note">
-              유튜브 공식 업로드 재생목록(<code>list=UU...</code>) 임베드 방식으로, 별도 API 키 없이 새 설교가 자동 반영됩니다.
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Full Online Offering Section -->
+    <!-- Full Online Offering + Live Finance Admin View -->
     <section id="offering" class="bg-soft">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-kicker">온라인 헌금 안내</p>
-          <h2>계좌 복사 및 온라인 헌금 접수</h2>
-          <p>헌금 종류를 누르시면 계좌번호가 바뀝니다. 큰 버튼으로 계좌번호를 복사해 은행 앱에 붙여넣으세요.</p>
+        <div class="offering-top-bar">
+          <div>
+            <p class="sec-kicker">온라인 헌금 및 재정 접수</p>
+            <h2 style="font-size:clamp(1.55rem, 2.7vw, 2.1rem);">온라인 헌금 안내</h2>
+            <p style="color:var(--ink-soft); font-size:0.94rem;">헌금 항목을 선택해 계좌를 복사하시고, 기부금영수증이 필요하시면 오른쪽에서 접수하세요.</p>
+          </div>
+          <div class="mode-tabs" role="tablist">
+            <button type="button" class="mode-btn active" id="tabMemberBtn" onclick="switchOfferingView('member')">성도 헌금 화면</button>
+            <button type="button" class="mode-btn" id="tabAdminBtn" onclick="switchOfferingView('admin')">재정팀 관리자 내역 (<span id="adminCount">2</span>)</button>
+          </div>
         </div>
 
-        <div class="offering-grid">
-          <!-- Left: Account Copy & Depositor Generator -->
+        <!-- Member View -->
+        <div class="offering-grid" id="memberOfferingView">
           <div class="panel">
             <h3>1. 헌금 종류 선택 및 계좌 복사</h3>
-            <p class="panel-sub">원하시는 헌금 항목을 먼저 눌러주세요.</p>
+            <p class="panel-sub">항목을 누르시면 해당 재정 계좌와 은행 표시가 바뀝니다.</p>
 
             <div class="cat-tabs">
               <button type="button" class="cat-btn active" data-cat="십일조">십일조</button>
@@ -541,10 +765,16 @@
             </div>
 
             <div class="account-box">
-              <div class="acct-bank" id="acctBank">국민은행 (일반재정)</div>
+              <div class="bank-head">
+                <div class="bank-badge bank-kb" id="bankBadge">KB</div>
+                <div>
+                  <div class="acct-bank" id="acctBank">KB국민은행 (일반재정)</div>
+                  <div class="acct-holder" id="acctHolder">예금주: 기독교대한감리회 소망나눔교회</div>
+                </div>
+              </div>
               <span class="acct-num" id="acctNum">123401-04-567890</span>
               <div class="acct-row">
-                <span class="acct-holder" id="acctHolder">예금주: 소망나눔교회</span>
+                <span style="font-size:0.8rem; color:var(--muted);">버튼을 누르면 계좌번호가 복사됩니다</span>
                 <button type="button" class="btn btn-primary btn-sm" id="copyAcctBtn">계좌번호 복사</button>
               </div>
             </div>
@@ -553,20 +783,19 @@
               <h4>입금자명 자동 만들기 (재정 확인용)</h4>
               <p class="panel-sub" style="margin-bottom:10px;">성함을 적으시면 재정팀 확인용 입금자명이 자동 완성됩니다.</p>
               <div class="two-inputs">
-                <input id="depName" type="text" placeholder="성함 (예: 홍길동)" />
-                <input id="depSuffix" type="text" placeholder="직분 또는 생년 (선택)" />
+                <input id="depName" type="text" placeholder="성함 (예: 김은혜)" />
+                <input id="depSuffix" type="text" placeholder="직분/생년 (예: 권사)" />
               </div>
               <div class="dep-preview">
-                <span>권장 입금자명: <strong id="depResult">홍길동 십일조</strong></span>
+                <span>권장 입금자명: <strong id="depResult">김은혜 십일조</strong></span>
                 <button type="button" class="btn btn-outline btn-sm" id="copyDepBtn">입금자명 복사</button>
               </div>
             </div>
           </div>
 
-          <!-- Right: Prayer Note & Tax Receipt -->
           <div class="panel">
             <h3>2. 기도제목 · 기부금영수증 신청</h3>
-            <p class="panel-sub">송금 후 감사 기도제목이나 연말정산 영수증이 필요하실 때 작성해 주세요.</p>
+            <p class="panel-sub">접수하신 내역은 교회 재정팀 관리자 목록(구글 시트/재정 DB)으로 자동 기록됩니다.</p>
 
             <form id="offeringForm">
               <div class="field">
@@ -576,7 +805,7 @@
               <div class="two-inputs">
                 <div class="field">
                   <label for="ofName">성함 *</label>
-                  <input id="ofName" type="text" placeholder="예: 홍길동" required />
+                  <input id="ofName" type="text" placeholder="예: 김은혜" required />
                 </div>
                 <div class="field">
                   <label for="ofPhone">휴대폰 번호 *</label>
@@ -584,37 +813,84 @@
                 </div>
               </div>
               <div class="field">
-                <label for="ofAmount">헌금 금액 (원 · 선택)</label>
-                <input id="ofAmount" type="number" placeholder="예: 100000" />
+                <label for="ofAmount">헌금 금액 (원 · 자동 콤마 표시)</label>
+                <input id="ofAmount" type="text" inputmode="numeric" placeholder="예: 100,000" />
+                <div class="amount-presets">
+                  <button type="button" class="amt-chip" onclick="addAmount(10000)">+1만</button>
+                  <button type="button" class="amt-chip" onclick="addAmount(50000)">+5만</button>
+                  <button type="button" class="amt-chip" onclick="addAmount(100000)">+10만</button>
+                  <button type="button" class="amt-chip" onclick="addAmount(500000)">+50만</button>
+                  <button type="button" class="amt-chip" onclick="clearAmount()">초기화</button>
+                </div>
               </div>
               <div class="field">
                 <label for="ofPrayer">감사 내용 / 기도제목 (선택)</label>
-                <textarea id="ofPrayer" rows="3" placeholder="담임목사님과 함께 기도할 제목을 편하게 적어주세요."></textarea>
+                <textarea id="ofPrayer" rows="2" placeholder="담임목사님과 함께 기도할 제목을 적어주세요."></textarea>
               </div>
 
-              <label class="check-row">
+              <!-- Custom Sleek Toggle Switch -->
+              <label class="toggle-card" id="receiptToggleCard">
                 <input type="checkbox" id="needReceipt" />
-                <span>연말정산 기부금영수증 발급을 신청합니다</span>
+                <div class="toggle-text">
+                  <strong>연말정산 기부금영수증 발급 신청</strong>
+                  <span>켜시면 생년월일과 주소를 입력할 수 있습니다</span>
+                </div>
+                <span class="switch-track" aria-hidden="true"></span>
               </label>
 
               <div class="receipt-extra" id="receiptExtra">
                 <div class="field">
-                  <label for="ofBirth">생년월일 6자리</label>
-                  <input id="ofBirth" type="text" placeholder="예: 550315" maxlength="6" />
+                  <label for="ofBirth">생년월일 6자리 (재정 등록 확인용)</label>
+                  <input id="ofBirth" type="text" placeholder="예: 580412" maxlength="6" />
                 </div>
                 <div class="field" style="margin-bottom:0;">
                   <label for="ofAddr">주소 (영수증 기재용)</label>
-                  <input id="ofAddr" type="text" placeholder="예: 서울특별시 강남구 ..." />
+                  <input id="ofAddr" type="text" placeholder="예: 서울특별시 강남구 소망로 45" />
                 </div>
               </div>
 
               <button type="submit" class="btn btn-primary" style="width:100%;">온라인 헌금 내역 접수하기</button>
 
               <div class="confirm-box" id="ofConfirm">
-                <strong>접수가 완료되었습니다. (데모 화면)</strong>
+                <strong>접수가 완료되어 [재정팀 관리자 내역]에 기록되었습니다!</strong>
                 <pre id="ofConfirmText"></pre>
               </div>
             </form>
+          </div>
+        </div>
+
+        <!-- Admin Finance Log View (Shows exactly where receipts go!) -->
+        <div class="admin-panel" id="adminOfferingView">
+          <div class="admin-head">
+            <div>
+              <h3 style="color:var(--primary); font-size:1.25rem;">재정팀 관리자 접수 내역 (실시간 데모)</h3>
+              <p style="font-size:0.84rem; color:var(--muted);">성도가 헌금·기부금영수증을 신청하면 아래 목록에 자동 누적됩니다.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="downloadCsv()">엑셀(CSV) 다운로드</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchOfferingView('member')">성도 화면으로</button>
+            </div>
+          </div>
+
+          <div class="admin-notice">
+            <strong>실제 교회 납품 시 저장 구조:</strong> 성도가 제출하면 교회 재정팀 전용 <strong>Google 스프레드시트(무료)</strong> 또는 교회 관리자 DB/이메일로 실시간 저장되며, 연말정산 시 엑셀로 다운로드해 국세청 홈택스(기부금영수증 일괄발급)에 바로 업로드할 수 있습니다.
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>접수일시</th>
+                  <th>헌금종류</th>
+                  <th>성함</th>
+                  <th>연락처</th>
+                  <th>금액</th>
+                  <th>기부금영수증</th>
+                  <th>기도제목</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -635,10 +911,10 @@
             <tbody>
               <tr><td><strong>주일 1부 예배</strong></td><td>주일 오전 09:00</td><td>본당 2층</td></tr>
               <tr><td><strong>주일 2부 예배 (온세대)</strong></td><td>주일 오전 11:00</td><td>본당 2층</td></tr>
-              <tr><td><strong>주일학교 · 중고등부</strong></td><td>주일 오전 11:00</td><td>교육관 3층</td></tr>
+              <tr><td><strong>교회학교 · 중고등부</strong></td><td>주일 오전 11:00</td><td>교육관 3층</td></tr>
               <tr><td><strong>청년부 예배</strong></td><td>주일 오후 01:30</td><td>비전홀 4층</td></tr>
               <tr><td><strong>수요 말씀예배</strong></td><td>수요일 오후 07:30</td><td>본당 2층</td></tr>
-              <tr><td><strong>금요 기도회</strong></td><td>금요일 오후 08:30</td><td>본당 2층</td></tr>
+              <tr><td><strong>금요 심야기도회</strong></td><td>금요일 오후 08:30</td><td>본당 2층</td></tr>
               <tr><td><strong>새벽 기도회</strong></td><td>월~금 오전 05:30</td><td>기도실 1층</td></tr>
             </tbody>
           </table>
@@ -652,7 +928,7 @@
         <div class="info-card">
           <h3>교회 주소 및 주차 안내</h3>
           <p>
-            • 소속: 대한예수교장로회(통합) 소망나눔교회<br />
+            • 소속: 기독교대한감리회 소망나눔교회<br />
             • 주소: 서울특별시 강남구 소망로 123, 2~4층<br />
             • 전화: 02-123-4567 (평일 09:00 ~ 18:00)<br />
             • 주차: 건물 지하 1~2층 무료주차 (50대 가능)<br />
@@ -674,7 +950,7 @@
 
   <footer>
     <div class="wrap">
-      <strong>소망나눔교회</strong> · 대한예수교장로회(통합) · 서울특별시 강남구 소망로 123 · Tel. 02-123-4567
+      <strong>소망나눔교회</strong> · 기독교대한감리회 · 서울특별시 강남구 소망로 123 · Tel. 02-123-4567
     </div>
   </footer>
 
@@ -691,15 +967,52 @@
     }
 
     const ACCOUNTS = {
-      "십일조": { bank: "국민은행 (일반재정)", num: "123401-04-567890", holder: "소망나눔교회" },
-      "주일헌금": { bank: "국민은행 (일반재정)", num: "123401-04-567890", holder: "소망나눔교회" },
-      "감사헌금": { bank: "국민은행 (일반재정)", num: "123401-04-567890", holder: "소망나눔교회" },
-      "선교헌금": { bank: "신한은행 (선교특별계좌)", num: "110-456-789012", holder: "소망나눔교회 선교부" },
-      "건축헌금": { bank: "우리은행 (건축특별계좌)", num: "1005-203-456789", holder: "소망나눔교회 건축위원회" },
-      "구제헌금": { bank: "국민은행 (이웃사랑구제)", num: "123401-04-998877", holder: "소망나눔교회 구제부" }
+      "십일조": { code: "KB", cls: "bank-kb", bank: "KB국민은행 (일반재정)", num: "123401-04-567890", holder: "기독교대한감리회 소망나눔교회" },
+      "주일헌금": { code: "KB", cls: "bank-kb", bank: "KB국민은행 (일반재정)", num: "123401-04-567890", holder: "기독교대한감리회 소망나눔교회" },
+      "감사헌금": { code: "KB", cls: "bank-kb", bank: "KB국민은행 (일반재정)", num: "123401-04-567890", holder: "기독교대한감리회 소망나눔교회" },
+      "선교헌금": { code: "신한", cls: "bank-shinhan", bank: "신한은행 (선교특별계좌)", num: "110-456-789012", holder: "소망나눔교회 선교부" },
+      "건축헌금": { code: "우리", cls: "bank-woori", bank: "우리은행 (건축특별계좌)", num: "1005-203-456789", holder: "소망나눔교회 건축위원회" },
+      "구제헌금": { code: "KB", cls: "bank-kb", bank: "KB국민은행 (이웃사랑구제)", num: "123401-04-998877", holder: "소망나눔교회 사회봉사부" }
     };
 
+    const STORAGE_KEY = "somang_offering_records_v1";
+    const DEFAULT_RECORDS = [
+      {
+        date: "2026-12-20 10:42",
+        cat: "십일조",
+        name: "김은혜",
+        phone: "010-2345-6789",
+        amount: "300,000원",
+        receipt: "신청 (620514 / 서울 강남구)",
+        prayer: "가정의 평안과 자녀의 건강을 감사드립니다."
+      },
+      {
+        date: "2026-12-20 11:15",
+        cat: "감사헌금",
+        name: "박다윗",
+        phone: "010-8765-4321",
+        amount: "100,000원",
+        receipt: "미신청",
+        prayer: "한 해 동안 지켜주신 은혜에 감사드립니다."
+      }
+    ];
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return [...DEFAULT_RECORDS];
+    }
+
+    function saveRecords(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    let records = loadRecords();
     let currentCat = "십일조";
+
+    const bankBadge = document.getElementById("bankBadge");
     const acctBank = document.getElementById("acctBank");
     const acctNum = document.getElementById("acctNum");
     const acctHolder = document.getElementById("acctHolder");
@@ -707,7 +1020,9 @@
     const depSuffix = document.getElementById("depSuffix");
     const depResult = document.getElementById("depResult");
     const ofCategory = document.getElementById("ofCategory");
+    const ofAmount = document.getElementById("ofAmount");
     const needReceipt = document.getElementById("needReceipt");
+    const receiptToggleCard = document.getElementById("receiptToggleCard");
     const receiptExtra = document.getElementById("receiptExtra");
     const toast = document.getElementById("toast");
 
@@ -717,17 +1032,65 @@
       setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
+    function renderAdminTable() {
+      document.getElementById("adminCount").textContent = String(records.length);
+      const tbody = document.getElementById("adminTableBody");
+      tbody.innerHTML = records.map((r) => `
+        <tr>
+          <td>${r.date}</td>
+          <td><strong>${r.cat}</strong></td>
+          <td>${r.name}</td>
+          <td>${r.phone}</td>
+          <td><strong>${r.amount}</strong></td>
+          <td>${r.receipt}</td>
+          <td>${r.prayer}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchOfferingView(mode) {
+      const isAdmin = mode === "admin";
+      document.getElementById("memberOfferingView").style.display = isAdmin ? "none" : "grid";
+      document.getElementById("adminOfferingView").classList.toggle("show", isAdmin);
+      document.getElementById("tabMemberBtn").classList.toggle("active", !isAdmin);
+      document.getElementById("tabAdminBtn").classList.toggle("active", isAdmin);
+      if (isAdmin) renderAdminTable();
+    }
+
     function updateDepositor() {
-      const name = depName.value.trim() || "홍길동";
+      const name = depName.value.trim() || "김은혜";
       const suffix = depSuffix.value.trim();
       const shortCat = currentCat.replace("헌금", "");
       depResult.textContent = suffix ? `${name}${suffix} ${shortCat}` : `${name} ${shortCat}`;
+    }
+
+    function parseAmount(val) {
+      return Number(String(val).replace(/[^0-9]/g, "")) || 0;
+    }
+
+    function formatAmount(num) {
+      return num > 0 ? num.toLocaleString("ko-KR") : "";
+    }
+
+    ofAmount.addEventListener("input", () => {
+      ofAmount.value = formatAmount(parseAmount(ofAmount.value));
+    });
+
+    function addAmount(delta) {
+      const next = parseAmount(ofAmount.value) + delta;
+      ofAmount.value = formatAmount(next);
+    }
+
+    function clearAmount() {
+      ofAmount.value = "";
     }
 
     document.querySelectorAll(".cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentCat = btn.dataset.cat;
         const info = ACCOUNTS[currentCat];
+        bankBadge.textContent = info.code;
+        bankBadge.className = `bank-badge ${info.cls}`;
         acctBank.textContent = info.bank;
         acctNum.textContent = info.num;
         acctHolder.textContent = `예금주: ${info.holder}`;
@@ -762,6 +1125,7 @@
     });
 
     needReceipt.addEventListener("change", () => {
+      receiptToggleCard.classList.toggle("on", needReceipt.checked);
       receiptExtra.classList.toggle("show", needReceipt.checked);
     });
 
@@ -769,24 +1133,45 @@
       e.preventDefault();
       const name = document.getElementById("ofName").value.trim();
       const phone = document.getElementById("ofPhone").value.trim();
-      const amount = document.getElementById("ofAmount").value.trim();
+      const amtNum = parseAmount(ofAmount.value);
+      const amtStr = amtNum > 0 ? `${amtNum.toLocaleString("ko-KR")}원` : "(미기재)";
       const prayer = document.getElementById("ofPrayer").value.trim() || "(없음)";
       const receipt = needReceipt.checked
-        ? `신청함 (생년월일: ${document.getElementById("ofBirth").value.trim() || "-"} / 주소: ${document.getElementById("ofAddr").value.trim() || "-"})`
+        ? `신청 (${document.getElementById("ofBirth").value.trim() || "-"} / ${document.getElementById("ofAddr").value.trim() || "-"})`
         : "미신청";
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+
+      records.unshift({ date: dateStr, cat: currentCat, name, phone, amount: amtStr, receipt, prayer });
+      saveRecords(records);
+      renderAdminTable();
 
       const text = [
         `• 헌금 종류: ${currentCat} (${ACCOUNTS[currentCat].bank})`,
         `• 성함 / 연락처: ${name} / ${phone}`,
-        `• 금액: ${amount ? Number(amount).toLocaleString() + "원" : "(미기재)"}`,
+        `• 금액: ${amtStr}`,
         `• 기부금영수증: ${receipt}`,
         `• 기도제목: ${prayer}`
       ].join("\n");
 
       document.getElementById("ofConfirmText").textContent = text;
       document.getElementById("ofConfirm").classList.add("show");
-      showToast("온라인 헌금 내역이 접수되었습니다.");
+      showToast("접수 완료! [재정팀 관리자 내역] 탭에서 확인하세요.");
     });
+
+    function downloadCsv() {
+      const header = ["접수일시", "헌금종류", "성함", "연락처", "금액", "기부금영수증", "기도제목"];
+      const rows = records.map((r) => [r.date, r.cat, r.name, r.phone, r.amount, r.receipt, r.prayer]);
+      const csv = "\uFEFF" + [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "소망나눔교회_온라인헌금내역.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
     function selectSermon(btn, videoId) {
       document.getElementById("sermonFrame").src = "https://www.youtube.com/embed/" + videoId + "?rel=0";
@@ -795,6 +1180,7 @@
     }
 
     updateDepositor();
+    renderAdminTable();
   </script>
 </body>
 </html>
