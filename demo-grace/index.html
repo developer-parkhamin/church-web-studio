@@ -21,8 +21,9 @@
       --ink: #111827;
       --ink-soft: #374151;
       --muted: #5b6778;
-      --line: #dce4f0;
-      --shadow: 0 12px 30px rgba(27, 59, 111, 0.08);
+      --line: #e6ecf5;
+      --shadow: 0 12px 32px rgba(27, 59, 111, 0.08), 0 2px 6px rgba(27, 59, 111, 0.04);
+      --shadow-hover: 0 18px 40px rgba(27, 59, 111, 0.13), 0 4px 10px rgba(27, 59, 111, 0.05);
     }
 
     html { font-size: 17px; scroll-behavior: smooth; overflow-x: clip; }
@@ -142,10 +143,11 @@
     .quick-strip { margin-top: -46px; position: relative; z-index: 10; }
     .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .quick-card {
-      background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px 14px;
+      background: #fff; border: 0; border-radius: 16px; padding: 18px 16px;
       box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; min-width: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .quick-card:hover { border-color: var(--primary); }
+    .quick-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
     .q-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
     .quick-card strong { display: block; font-size: 0.94rem; color: var(--primary); }
     .quick-card span { display: block; font-size: 0.76rem; color: var(--muted); }
@@ -160,7 +162,7 @@
     /* Pastor */
     .pastor-grid {
       display: grid; grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr); gap: 32px; align-items: center;
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
+      background: #fff; border: 0; border-radius: 22px; padding: 30px; box-shadow: var(--shadow);
     }
     .pastor-photo-wrap { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--bg-soft); }
     .pastor-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -176,7 +178,7 @@
     /* 4 Independent Boards */
     .boards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .board-box {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 20px;
+      background: #fff; border: 0; border-radius: 20px; padding: 22px;
       box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0;
     }
     .board-box-head {
@@ -204,7 +206,7 @@
     /* Sermon */
     .sermon-grid {
       display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 20px;
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+      background: #fff; border: 0; border-radius: 22px; padding: 22px; box-shadow: var(--shadow);
     }
     .yt-box { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0f172a; }
     .yt-box iframe { width: 100%; height: 100%; border: 0; }
@@ -222,9 +224,11 @@
     /* Gallery + Lightbox */
     .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .photo-card {
-      background: #fff; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--line);
+      background: #fff; border-radius: 18px; overflow: hidden; border: 0;
       box-shadow: var(--shadow); cursor: pointer; text-align: left; font-family: inherit; min-width: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+    .photo-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
     .photo-card .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
     .photo-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
     .photo-card:hover img { transform: scale(1.04); }
@@ -245,8 +249,8 @@
     .newcomer-grid, .offering-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
     .steps-stack { display: grid; gap: 12px; }
     .step-item {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px;
-      display: flex; gap: 14px; align-items: flex-start;
+      background: #fff; border: 0; border-radius: 16px; padding: 18px 20px;
+      box-shadow: var(--shadow); display: flex; gap: 14px; align-items: flex-start;
     }
     .step-num {
       width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff;
@@ -255,7 +259,7 @@
     .step-item strong { display: block; font-size: 0.94rem; color: var(--primary); margin-bottom: 3px; }
     .step-item p { font-size: 0.84rem; color: var(--ink-soft); }
 
-    .panel { background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); min-width: 0; }
+    .panel { background: #fff; border: 0; border-radius: 22px; padding: 26px; box-shadow: var(--shadow); min-width: 0; }
     .panel h3 { font-size: 1.12rem; color: var(--primary); margin-bottom: 6px; }
     .panel-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
 
@@ -266,7 +270,7 @@
     }
     .cat-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .account-box { background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .account-box { background: var(--accent-soft); border: 0; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: inset 0 0 0 1px rgba(43, 108, 176, 0.15); }
     .bank-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
     .bank-badge {
       min-width: 42px; height: 38px; padding: 0 8px; border-radius: 10px;
@@ -333,54 +337,47 @@
     .receipt-extra.show { display: block; }
 
     /* Worship Table */
-    .table-card { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+    .table-card { background: #fff; border: 0; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
     th { background: var(--accent-soft); color: var(--primary); font-weight: 700; }
     tr:last-child td { border-bottom: 0; }
 
-    /* Naver Map Primary Location UI (Zero Google Maps) */
+    /* Live Map Embed + Naver/Kakao Korean Navigation */
     .location-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 22px; align-items: stretch; }
     .naver-map-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+      background: #fff; border: 0; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
       display: flex; flex-direction: column; min-width: 0;
     }
-    .naver-map-canvas {
-      position: relative; flex: 1; min-height: 310px;
-      background:
-        radial-gradient(circle at 50% 48%, rgba(3, 199, 90, 0.14) 0%, rgba(27, 59, 111, 0.05) 45%, #eef4fa 100%),
-        repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(27, 59, 111, 0.05) 35px),
-        repeating-linear-gradient(90deg, transparent, transparent 34px, rgba(27, 59, 111, 0.05) 35px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 28px 20px; text-align: center; gap: 12px;
-    }
-    .map-pin-badge {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
-      background: #03c75a; color: #fff; font-weight: 800; font-size: 0.95rem;
-      box-shadow: 0 10px 24px rgba(3, 199, 90, 0.3);
-    }
-    .map-addr-pill {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 16px;
-      font-size: 0.88rem; font-weight: 600; color: var(--ink); box-shadow: var(--shadow); max-width: 92%;
-    }
+    .map-embed-frame { width: 100%; min-height: 340px; flex: 1; border: 0; display: block; background: var(--bg-soft); }
     .map-launch-bar {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 14px;
-      background: var(--bg-soft); border-top: 1px solid var(--line);
+      background: #fff;
     }
     .map-link-btn {
       display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px;
-      padding: 8px 10px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line);
+      padding: 8px 10px; border-radius: 10px; background: var(--bg-soft); border: 0;
       font-size: 0.82rem; font-weight: 700; color: var(--ink); text-align: center;
     }
-    .map-link-btn.naver-primary { background: #03c75a; border-color: #03c75a; color: #fff; }
+    .map-link-btn.naver-primary { background: #03c75a; color: #fff; box-shadow: 0 6px 14px rgba(3, 199, 90, 0.24); }
     .map-link-btn:hover { opacity: 0.92; }
 
     .info-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 14px; min-width: 0;
+      background: #fff; border: 0; border-radius: 22px; padding: 26px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 16px; min-width: 0;
     }
-    .info-item strong { display: block; font-size: 0.82rem; color: var(--accent); margin-bottom: 2px; }
+    .info-item { display: flex; gap: 12px; align-items: flex-start; }
+    .info-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--primary);
+      display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .info-item strong { display: block; font-size: 0.84rem; color: var(--primary); margin-bottom: 2px; }
     .info-item p { font-size: 0.9rem; color: var(--ink-soft); }
+    .facility-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .fac-badge {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--primary); font-size: 0.76rem; font-weight: 700;
+    }
 
     /* Mobile Bottom Fixed Bar */
     .mobile-bottom-bar {
@@ -809,37 +806,51 @@
         </div>
         <div class="location-grid">
           <div class="naver-map-card">
-            <div class="naver-map-canvas" id="naverMapCanvas">
-              <div class="map-pin-badge">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
-                <span id="mapPinChurch">소망나눔교회</span>
-              </div>
-              <div class="map-addr-pill" id="mapPinAddress">서울특별시 강남구 압구정로 152</div>
-              <p style="font-size:0.82rem; color:var(--muted);">아래 <strong>네이버 지도</strong> 버튼을 누르시면 실시간 길찾기와 대중교통 경로를 바로 확인하실 수 있습니다.</p>
-            </div>
+            <iframe id="mapEmbed" class="map-embed-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="교회 위치 지도"></iframe>
             <div class="map-launch-bar">
-              <a id="naverMapLink" class="map-link-btn naver-primary" target="_blank" rel="noopener">네이버 지도 열기 (새 창)</a>
-              <a id="naverRouteLink" class="map-link-btn" target="_blank" rel="noopener">네이버 빠른 길찾기</a>
+              <a id="naverMapLink" class="map-link-btn naver-primary" target="_blank" rel="noopener">네이버 지도 열기</a>
+              <a id="naverRouteLink" class="map-link-btn" target="_blank" rel="noopener">네이버 길찾기</a>
               <a id="kakaoMapLink" class="map-link-btn" target="_blank" rel="noopener">카카오맵 열기</a>
             </div>
           </div>
 
           <div class="info-card">
             <div class="info-item">
-              <strong>교회 주소</strong>
-              <p id="locAddress"></p>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+              </div>
+              <div><strong>교회 주소</strong><p id="locAddress"></p></div>
             </div>
             <div class="info-item">
-              <strong>대표 전화</strong>
-              <p id="locPhone"></p>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7l.5 2.7a2 2 0 0 1-.6 1.8L8.6 10.5a16 16 0 0 0 4.9 4.9l1.3-1.3a2 2 0 0 1 1.8-.6l2.7.5a2 2 0 0 1 1.7 2z"/></svg>
+              </div>
+              <div><strong>대표 전화</strong><p id="locPhone"></p></div>
             </div>
             <div class="info-item">
-              <strong>주차 안내</strong>
-              <p id="locParking"></p>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+              </div>
+              <div><strong>주차 안내</strong><p id="locParking"></p></div>
             </div>
             <div class="info-item">
-              <strong>편의 시설</strong>
-              <p id="locElevator"></p>
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v5h4.5l1.5 5"/><path d="M9.5 11.5a5 5 0 1 0 5.5 6.5"/></svg>
+              </div>
+              <div>
+                <strong>승강기 · 휠체어 편의 시설</strong>
+                <p id="locElevator"></p>
+                <div class="facility-badges">
+                  <span class="fac-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="4.5" r="2"/><path d="M12 8v5h4.5l1.5 5"/><path d="M9.5 11.5a5 5 0 1 0 5.5 6.5"/></svg>
+                    휠체어 출입 가능
+                  </span>
+                  <span class="fac-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 11l3-3 3 3M9 14l3 3 3-3"/></svg>
+                    엘리베이터 직통
+                  </span>
+                </div>
+              </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:auto;">
               <button type="button" class="btn btn-outline btn-sm" id="copyAddrBtn">전체 주소 복사</button>
@@ -1111,11 +1122,10 @@
           </svg>`;
       }
 
-      // Naver Map Primary Links
+      // Live Map Embed + Naver/Kakao Navigation
       const encodedAddr = encodeURIComponent(b.address);
       const encodedFull = encodeURIComponent(`${b.address} ${b.churchName}`);
-      document.getElementById("mapPinChurch").textContent = b.churchName;
-      document.getElementById("mapPinAddress").textContent = `${b.address} ${b.addressDetail}`;
+      document.getElementById("mapEmbed").src = `https://maps.google.com/maps?q=${encodedAddr}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
       document.getElementById("naverMapLink").href = `https://map.naver.com/p/search/${encodedAddr}`;
       document.getElementById("naverRouteLink").href = `https://map.naver.com/p/directions/-/-/-/transit?c=15.00,0,0,0,dh&query=${encodedFull}`;
       document.getElementById("kakaoMapLink").href = `https://map.kakao.com/link/search/${encodedAddr}`;
