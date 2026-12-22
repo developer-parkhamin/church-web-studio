@@ -1,13 +1,16 @@
 // 소망나눔교회 공개 정보 설정 (민감한 재정/개인정보는 절대 이곳에 저장하지 않습니다)
 const CHURCH_STORAGE_KEY = "somang_church_public_cms_v3";
 
-// [실전 구글 스프레드시트 연동 설정]
-// 구글 시트에서 [파일 > 공유 > 웹에 게시 > CSV]로 발급받은 공개 시트 URL을 넣으면
-// 별도 서버·어드민 페이지 없이 구글 계정 보안 하에 홈페이지가 실시간 자동 반영됩니다.
-// (비워두면 데모 기본 데이터 및 admin.html 로컬 미리보기 데이터를 사용합니다)
+// [실전 Google Apps Script 웹 앱 연동 URL]
+// apps-script/Code.gs 를 배포한 뒤 발급된 https://script.google.com/macros/s/.../exec 주소를
+// 아래에 붙여넣으면:
+//   - GET  → 공개 구글 시트(기본정보/예배/계좌/설교/4개 게시판)에서 실시간 로드
+//   - POST → 비공개 재정·영수증·새가족 구글 시트로 안전하게 전송 (외부 열람 불가)
+const APPS_SCRIPT_URL = "";
+
 const GOOGLE_SHEET_CSV = {
-  newsUrl: "",    // 컬럼: type,date,title,summary,detail
-  worshipUrl: ""  // 컬럼: name,time,place
+  newsUrl: "",
+  worshipUrl: ""
 };
 
 // 국내 주요 은행 목록 (공식 CI 무단 도용 없이 브랜드 대표 컬러 + 텍스트 배지 사용)
@@ -231,6 +234,24 @@ function parseSimpleCsv(csvText) {
 }
 
 async function hydrateFromGoogleSheets(data) {
+  if (APPS_SCRIPT_URL) {
+    try {
+      const res = await fetch(APPS_SCRIPT_URL);
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.ok) {
+          if (json.basic) data.basic = { ...data.basic, ...json.basic };
+          if (json.pastor) data.pastor = { ...data.pastor, ...json.pastor };
+          if (Array.isArray(json.worship) && json.worship.length) data.worship = json.worship;
+          if (Array.isArray(json.accounts) && json.accounts.length) data.accounts = json.accounts;
+          if (Array.isArray(json.sermons) && json.sermons.length) data.sermons = json.sermons;
+          if (Array.isArray(json.news) && json.news.length) data.news = json.news;
+          return data;
+        }
+      }
+    } catch {}
+  }
+
   if (GOOGLE_SHEET_CSV.newsUrl) {
     try {
       const res = await fetch(GOOGLE_SHEET_CSV.newsUrl);
@@ -251,4 +272,21 @@ async function hydrateFromGoogleSheets(data) {
     } catch {}
   }
   return data;
+}
+
+async function submitToPrivateSheet(payload) {
+  if (!APPS_SCRIPT_URL) {
+    return { ok: true, demo: true };
+  }
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    return { ok: true, demo: false };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
 }

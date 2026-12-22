@@ -680,10 +680,15 @@
                 <input type="checkbox" id="needReceipt" />
                 <div>
                   <strong style="display:block; font-size:0.88rem;">연말정산 기부금영수증 발급 신청</strong>
-                  <span style="font-size:0.76rem; color:var(--muted);">별도 비공개 재정팀으로 안전하게 접수됩니다</span>
+                  <span style="font-size:0.76rem; color:var(--muted);">별도 비공개 재정팀 시트로 안전하게 전송됩니다</span>
                 </div>
                 <span class="switch-track" aria-hidden="true"></span>
               </label>
+
+              <div id="receiptExtra" style="display:none; padding:12px; border-radius:10px; background:var(--accent-soft); margin-bottom:12px;">
+                <div class="field"><label for="ofBirth">생년월일 6자리</label><input id="ofBirth" type="text" placeholder="예: 580412" maxlength="6" /></div>
+                <div class="field" style="margin-bottom:0;"><label for="ofAddr">주소 (영수증 기재용)</label><input id="ofAddr" type="text" placeholder="예: 서울특별시 강남구 소망로 45" /></div>
+              </div>
 
               <button type="submit" class="btn btn-primary" style="width:100%;">헌금 기도제목 · 영수증 신청 전송</button>
             </form>
@@ -1005,20 +1010,43 @@
     function clearAmount() { ofAmount.value = ""; }
 
     const needReceipt = document.getElementById("needReceipt");
+    const receiptExtra = document.getElementById("receiptExtra");
     needReceipt.addEventListener("change", () => {
       document.getElementById("receiptToggleCard").classList.toggle("on", needReceipt.checked);
+      receiptExtra.style.display = needReceipt.checked ? "block" : "none";
     });
 
-    document.getElementById("offeringForm").addEventListener("submit", (e) => {
+    document.getElementById("offeringForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      showToast("비공개 재정팀 채널로 접수되었습니다. (데모)");
+      const acct = data.accounts[currentAcctIdx];
+      const payload = {
+        kind: "offering",
+        category: acct ? acct.category : "십일조",
+        name: document.getElementById("ofName").value.trim(),
+        phone: document.getElementById("ofPhone").value.trim(),
+        amount: ofAmount.value.trim() ? `${ofAmount.value.trim()}원` : "",
+        needReceipt: needReceipt.checked,
+        birth: needReceipt.checked ? document.getElementById("ofBirth").value.trim() : "",
+        address: needReceipt.checked ? document.getElementById("ofAddr").value.trim() : "",
+        prayer: document.getElementById("ofPrayer").value.trim()
+      };
+      const res = await submitToPrivateSheet(payload);
+      showToast(res.demo ? "비공개 재정팀 채널로 접수되었습니다. (Apps Script URL 연결 시 구글 시트 자동 기록)" : "비공개 재정 구글 시트에 안전하게 접수되었습니다!");
       e.target.reset();
       document.getElementById("receiptToggleCard").classList.remove("on");
+      receiptExtra.style.display = "none";
     });
 
-    document.getElementById("newcomerForm").addEventListener("submit", (e) => {
+    document.getElementById("newcomerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      showToast("새가족 방문 신청이 접수되었습니다. 환영합니다!");
+      const payload = {
+        kind: "newcomer",
+        name: document.getElementById("ncName").value.trim(),
+        phone: document.getElementById("ncPhone").value.trim(),
+        note: document.getElementById("ncNote").value.trim()
+      };
+      const res = await submitToPrivateSheet(payload);
+      showToast(res.demo ? "새가족 방문 신청이 접수되었습니다. 환영합니다!" : "새가족 신청이 비공개 시트에 접수되었습니다. 환영합니다!");
       e.target.reset();
     });
   </script>
